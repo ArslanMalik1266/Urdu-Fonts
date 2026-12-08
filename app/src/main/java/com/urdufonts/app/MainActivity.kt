@@ -51,7 +51,8 @@ class MainActivity : ComponentActivity() {
             android.util.Log.d("WebsCareAdsLog", "MainActivity requestConsent finished: isGathered = $isGathered")
         }
 
-        window.decorView.setBackgroundColor(android.graphics.Color.WHITE)
+        // White behind the screens, but only after the first frame so start-up keeps the splash colour
+        window.decorView.post { window.decorView.setBackgroundColor(android.graphics.Color.WHITE) }
 
         takeNotificationTap(intent)
 

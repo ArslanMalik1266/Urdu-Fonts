@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.UrduFonts" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- The window behind the app while it starts: the splash's own green wash, not plain white -->
+    <style name="Theme.UrduFonts" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash_wash</item>
+    </style>
 </resources>

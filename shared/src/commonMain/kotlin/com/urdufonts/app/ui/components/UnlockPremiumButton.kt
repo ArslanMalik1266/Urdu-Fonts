@@ -42,7 +42,7 @@ fun UnlockPremiumButton(
 ) {
     val screenWidth = com.urdufonts.app.ui.util.screenWidthDp()
     val width by animateDpAsState(
-        targetValue = if (isExpanded) 280.dp else 56.dp,
+        targetValue = if (isExpanded) screenWidth - 32.dp else 56.dp,
         animationSpec = tween(durationMillis = 400),
         label = "unlock_width"
     )

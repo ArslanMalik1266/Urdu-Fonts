@@ -1,6 +1,9 @@
 package com.urdufonts.app.ui.home
 
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.offset
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.translate
 
 import androidx.compose.ui.draw.clip
 
@@ -202,7 +205,8 @@ fun HomeScreen(
                                                 FontItemCard(
                                                     fontItem = fontItem,
                                                     onDownloadClick = {},
-                                                    onFontClick = { onFontClick(fontItem.id.toString()) }
+                                                    onFontClick = { onFontClick(fontItem.id.toString()) },
+                                                    patternIndex = index
                                                 )
                                             }
 
@@ -214,7 +218,9 @@ fun HomeScreen(
                                                 placement = com.urdufonts.app.ads.AdPlacement.HOME_NATIVE,
                                                 slot = index,
                                                 nativeSize = com.urdufonts.app.ads.NativeAdSize.SMALL,
-                                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 0.dp)
+                                                modifier = Modifier
+                                                    .padding(horizontal = 16.dp)
+                                                    .gapAboveWhenShown(10.dp)
                                             )
                                         }
                                     }
@@ -257,17 +263,19 @@ private fun HomeHero(
     Column {
         Text(
             text = "Largest Urdu Fonts Library",
+            // Design: 20px, weight 800, #102C22 (Bold is the heaviest Nunito the app ships)
             fontSize = 20.sp,
-            fontWeight = FontWeight.SemiBold,
+            lineHeight = 24.sp,
+            fontWeight = FontWeight.Bold,
             fontFamily = NunitoFontFamily,
-            color = HeadingBlackColor
+            color = Color(0xFF102C22)
         )
-        Spacer(modifier = Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(26.dp)) {
             listOf("1000+" to "Urdu fonts", "800+" to "Free fonts", "150+" to "Font families").forEach { (n, l) ->
-                Column {
-                    Text(n, fontSize = 18.sp, fontWeight = FontWeight.Bold, fontFamily = NunitoFontFamily, color = com.urdufonts.app.ui.theme.DarkGreen)
-                    Text(l, fontSize = 11.sp, fontWeight = FontWeight.Medium, fontFamily = NunitoFontFamily, color = GreyColor)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(n, fontSize = 20.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold, fontFamily = NunitoFontFamily, color = Color(0xFF00642B))
+                    Text(l, fontSize = 11.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Normal, fontFamily = NunitoFontFamily, color = Color(0xFF687B72))
                 }
             }
         }
@@ -292,8 +300,8 @@ private fun HomeChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .clip(shape)
-            .background(if (selected) com.urdufonts.app.ui.theme.Mint else Color.White)
-            .border(1.dp, if (selected) com.urdufonts.app.ui.theme.AppColor else com.urdufonts.app.ui.theme.LineColor, shape)
+            .background(if (selected) Color(0xFFE8F5EB) else Color.White)
+            .border(1.dp, if (selected) Color(0xFF94CDA3) else Color(0xFFDCE5DF), shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 7.dp)
     ) {
@@ -302,7 +310,7 @@ private fun HomeChip(label: String, selected: Boolean, onClick: () -> Unit) {
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             fontFamily = NunitoFontFamily,
-            color = if (selected) com.urdufonts.app.ui.theme.DarkGreen else HeadingBlackColor
+            color = if (selected) Color(0xFF00642B) else Color(0xFF102C22)
         )
     }
 }
@@ -311,24 +319,60 @@ private fun HomeChip(label: String, selected: Boolean, onClick: () -> Unit) {
 /** Faint geometric (8-point star) pattern behind the Home header, fading downwards. */
 @Composable
 private fun HeaderPattern(modifier: Modifier = Modifier) {
+    // The design's own tile (Home.dc.html): a 64-unit SVG drawn 64px wide on a 390px screen, #00642B at 14%,
+    // 0.7 stroke; solid down to 45% of the header, then fading out. Coordinates below are the SVG's.
     androidx.compose.foundation.Canvas(modifier = modifier) {
-        val cell = 44.dp.toPx()
-        val r = cell * 0.32f
-        val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx())
-        var y = cell / 2
-        while (y < size.height) {
-            val alpha = 0.07f * (1f - y / size.height)
-            val color = com.urdufonts.app.ui.theme.DarkGreen.copy(alpha = alpha)
-            var x = cell / 2
-            while (x < size.width + cell) {
-                // Two overlapping squares, one rotated 45 degrees: the classic khatam star
-                drawRect(color, topLeft = androidx.compose.ui.geometry.Offset(x - r, y - r), size = androidx.compose.ui.geometry.Size(r * 2, r * 2), style = stroke)
-                rotate(45f, pivot = androidx.compose.ui.geometry.Offset(x, y)) {
-                    drawRect(color, topLeft = androidx.compose.ui.geometry.Offset(x - r, y - r), size = androidx.compose.ui.geometry.Size(r * 2, r * 2), style = stroke)
-                }
-                x += cell
-            }
-            y += cell
+        val t = size.width * 64f / 390f
+        val k = t / 64f
+        val color = androidx.compose.ui.graphics.Color(0xFF00642B).copy(alpha = 0.14f)
+        val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.7f * k)
+        fun poly(vararg xy: Float) = androidx.compose.ui.graphics.Path().apply {
+            moveTo(xy[0] * k, xy[1] * k)
+            var n = 2
+            while (n < xy.size) { lineTo(xy[n] * k, xy[n + 1] * k); n += 2 }
+            close()
         }
+        val tile = androidx.compose.ui.graphics.Path().apply {
+            addPath(poly(32f, 2f, 42f, 22f, 62f, 32f, 42f, 42f, 32f, 62f, 22f, 42f, 2f, 32f, 22f, 22f))
+            addPath(poly(32f, 11f, 39f, 25f, 53f, 32f, 39f, 39f, 32f, 53f, 25f, 39f, 11f, 32f, 25f, 25f))
+            addPath(poly(23f, 23f, 41f, 23f, 41f, 41f, 23f, 41f))
+            fun line(x1: Float, y1: Float, x2: Float, y2: Float) { moveTo(x1 * k, y1 * k); lineTo(x2 * k, y2 * k) }
+            line(0f, 0f, 22f, 22f); line(64f, 0f, 42f, 22f); line(0f, 64f, 22f, 42f); line(64f, 64f, 42f, 42f)
+            addOval(androidx.compose.ui.geometry.Rect(27f * k, 27f * k, 37f * k, 37f * k))
+        }
+        // The design's header box starts 30px above the screen, so its tiles do too
+        val top = -30f * k
+        val height = 276f * k
+        val fade = androidx.compose.ui.graphics.Brush.verticalGradient(
+            0f to androidx.compose.ui.graphics.Color.Black,
+            0.45f to androidx.compose.ui.graphics.Color.Black,
+            1f to androidx.compose.ui.graphics.Color.Transparent,
+            startY = top, endY = top + height
+        )
+        drawContext.canvas.saveLayer(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height), androidx.compose.ui.graphics.Paint())
+        var y = top
+        while (y < size.height) {
+            var x = 0f
+            while (x < size.width) {
+                translate(x, y) { drawPath(tile, color, style = stroke) }
+                x += t
+            }
+            y += t
+        }
+        drawRect(fade, blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+        drawContext.canvas.restore()
     }
 }
+
+/** Adds [gap] above content that has height (a loaded ad); takes no space when it is empty. */
+internal fun Modifier.gapAboveWhenShown(gap: androidx.compose.ui.unit.Dp) = this.then(
+    Modifier.layout { measurable, constraints ->
+        val g = gap.roundToPx()
+        val placeable = measurable.measure(constraints.offset(vertical = -g))
+        if (placeable.height == 0) {
+            layout(placeable.width, 0) {}
+        } else {
+            layout(placeable.width, placeable.height + g) { placeable.place(0, g) }
+        }
+    }
+)

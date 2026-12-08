@@ -81,7 +81,7 @@ fun AnimatedDownloadButton(
 
     // Track background remains Grey during downloads for both shapes
     val baseColor = when (downloadState) {
-        DownloadState.DOWNLOADING -> Color(0xFFEEEEEE)
+        DownloadState.DOWNLOADING -> Color(0xFFDCE5DF)
         DownloadState.DOWNLOADED -> com.urdufonts.app.ui.theme.DarkGreen
         DownloadState.IDLE -> com.urdufonts.app.ui.theme.DarkGreen
     }

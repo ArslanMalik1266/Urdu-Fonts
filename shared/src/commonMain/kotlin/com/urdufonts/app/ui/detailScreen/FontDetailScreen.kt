@@ -259,8 +259,10 @@ fun FontDetailScreen(
         modifier = Modifier.then(
             if (isBlurActive) Modifier.blur(16.dp) else Modifier
         ),
+        containerColor = Color.White,
         topBar = {
             DetailTopAppBar(
+                modifier = Modifier.background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.urdufonts.app.ui.theme.HeaderWash, com.urdufonts.app.ui.theme.CreamWash))),
                 title = uiState.fontDetail?.name ?: "",
                 onBackClick = onBackClick,
                 onShareClick = {
@@ -348,12 +350,13 @@ fun FontDetailScreen(
             if (uiState.errorMessage == null && isContentReady) {
                 if (uiState.fontDetail?.isPremium == true && !uiState.isProUser) {
                     // Premium font, not unlocked: never try to download (the API sends no file); sell it instead
-                    UnlockPremiumButton(isExpanded = true, onClick = onNavigateToSubscription)
+                    UnlockPremiumButton(isExpanded = isExpanded, onClick = onNavigateToSubscription)
                 } else {
                     AnimatedDownloadButton(
                         downloadState = uiState.downloadState, // 🟢 Passed download state
                         progress = uiState.downloadProgress,   // 🟢 Passed progress value
-                        isExpanded = true,
+                        // Full width at rest and when scrolling up; a round button while scrolling down
+                        isExpanded = isExpanded,
                         onClick = { viewModel.downloadFont() } // 🟢 Updated click action
                     )
                 }
@@ -493,7 +496,7 @@ private fun FontDetailContent(
             .background(Color.White)
     ) {
         DetailTabRow(
-            modifier = Modifier.background(com.urdufonts.app.ui.theme.HeaderWash),
+            modifier = Modifier.background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.urdufonts.app.ui.theme.HeaderWash, com.urdufonts.app.ui.theme.CreamWash))),
             selectedTab = activeTab,
             onTabSelected = { tab ->
                 onTabSelected(tab)
@@ -526,10 +529,12 @@ private fun FontDetailContent(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    // Design: green-to-cream from left to right, rounded at the bottom
                     .background(
-                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                        androidx.compose.ui.graphics.Brush.horizontalGradient(
                             listOf(com.urdufonts.app.ui.theme.HeaderWash, com.urdufonts.app.ui.theme.CreamWash)
-                        )
+                        ),
+                        RoundedCornerShape(bottomStart = 22.dp, bottomEnd = 22.dp)
                     )
                     .padding(horizontal = 16.dp)
                     .padding(bottom = 16.dp)
@@ -639,19 +644,25 @@ private fun FontDetailContent(
                                 }
                                 .padding(vertical = 10.dp)
                         ) {
-                            Text(
-                                text = weightName,
-                                fontSize = 13.sp,
-                                color = GreyColor,
-                                fontWeight = FontWeight.Medium,
-                                fontFamily = NunitoFontFamily
-                            )
+                            // Design: the weight's name, then its number in grey
+                            Row(verticalAlignment = Alignment.Bottom) {
+                                Text(
+                                    text = weightName,
+                                    fontSize = 15.sp,
+                                    color = com.urdufonts.app.ui.theme.Ink,
+                                    fontFamily = NunitoFontFamily
+                                )
+                                weightNumber(weightName)?.let {
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(text = it.toString(), fontSize = 11.5.sp, color = GreyColor, fontFamily = NunitoFontFamily)
+                                }
+                            }
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = previewText,
-                                fontSize = 20.sp,
+                                fontSize = 22.sp,
                                 fontFamily = weightFamily,
-                                color = HeadingBlackColor,
+                                color = com.urdufonts.app.ui.theme.DarkGreen,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.End,
                                 modifier = Modifier.fillMaxWidth()
                             )
@@ -810,7 +821,7 @@ private fun FontPreviewCard(
                 fontFamily = fontFamily,
                 fontWeight = if (isBoldEnabled) FontWeight.Bold else FontWeight.Normal,
                 textDecoration = if (isUnderlineEnabled) TextDecoration.Underline else null,
-                color = HeadingBlackColor,
+                color = com.urdufonts.app.ui.theme.DarkGreen,
                 textAlign = TextAlign.Center
             )
         }
@@ -848,16 +859,18 @@ private fun MetadataChip(text: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .addPressEffect()
-            .clip(RoundedCornerShape(14.dp))
-            .background(com.urdufonts.app.ui.theme.Mint)
-            .border(BorderStroke(1.dp, com.urdufonts.app.ui.theme.LineColor), RoundedCornerShape(14.dp))
-            .padding(horizontal = 8.dp, vertical = 4.dp)
+            .height(30.dp)
+            .clip(RoundedCornerShape(50))
+            .background(Color.White)
+            .border(BorderStroke(1.dp, com.urdufonts.app.ui.theme.LineColor), RoundedCornerShape(50))
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
-            color = com.urdufonts.app.ui.theme.DarkGreen,
+            fontSize = 12.5.sp,
+            fontWeight = FontWeight.Normal,
+            color = com.urdufonts.app.ui.theme.Ink,
             fontFamily = NunitoFontFamily
         )
     }
@@ -867,8 +880,8 @@ private fun MetadataChip(text: String, modifier: Modifier = Modifier) {
 private fun SectionHeading(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        fontSize = 16.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontSize = 18.sp,
+        fontWeight = FontWeight.Bold,
         color = HeadingBlackColor,
         modifier = modifier,
         fontFamily = NunitoFontFamily
@@ -958,7 +971,7 @@ private fun PreviewControlsSection(
                 fontFamily = NunitoFontFamily,
                 fontWeight = FontWeight.Normal,
                 textDecoration = TextDecoration.None,
-                color = GreyColor.copy(0.5f),
+                color = com.urdufonts.app.ui.theme.DarkGreen,
                 textAlign = TextAlign.Right,
                 lineHeight = 28.sp
             ),
@@ -1119,9 +1132,9 @@ private fun AboutSection(
 
         Text(
             text = displayText,
-            fontSize = 14.sp,
-            lineHeight = 21.sp,
-            color = GreyColor,
+            fontSize = 14.5.sp,
+            lineHeight = 22.sp,
+            color = com.urdufonts.app.ui.theme.Ink,
             fontFamily = NunitoFontFamily,
             maxLines = if (isExpanded) Int.MAX_VALUE else 3,
             overflow = TextOverflow.Clip,
@@ -1329,4 +1342,17 @@ private fun OfflineErrorState(
             }
         }
     }
+}
+
+/** The CSS weight a style name stands for ("SemiBold" → 600), or null when the name says none or has one. */
+private fun weightNumber(name: String): Int? {
+    // The name already carries a number ("Regular 400"): don't repeat it
+    if (name.any { it.isDigit() }) return null
+    val n = name.lowercase().replace(" ", "").replace("-", "").replace("_", "")
+    return listOf(
+        "extralight" to 200, "ultralight" to 200, "semibold" to 600, "demibold" to 600,
+        "extrabold" to 800, "ultrabold" to 800, "thin" to 100, "hairline" to 100, "light" to 300,
+        "regular" to 400, "normal" to 400, "book" to 400, "medium" to 500, "bold" to 700,
+        "black" to 900, "heavy" to 900
+    ).firstOrNull { n.contains(it.first) }?.second
 }

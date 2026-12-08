@@ -4,6 +4,7 @@ import com.urdufonts.app.resources.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -53,16 +54,17 @@ fun UrduCanvasPromoCard(
     val titleColor = if (isDarkTheme) PromoCardTitleDark else PromoCardTitleLight
     val subtitleColor = if (isDarkTheme) PromoCardSubtitleDark else PromoCardSubtitleLight
 
-    val cardShape = RoundedCornerShape(Dimens.cornerLarge)
-    val iconShape = RoundedCornerShape(Dimens.cornerMedium)
+    val cardShape = RoundedCornerShape(15.dp)
+    val iconShape = RoundedCornerShape(12.dp)
     val buttonShape = RoundedCornerShape(Dimens.cornerPill)
 
     Box(
         modifier = modifier
             .fillMaxWidth()
             .clip(cardShape)
-            .background(cardBg)
-            .border(BorderStroke(1.dp, cardBorder), cardShape)
+            // Design: the header wash, no border
+            .then(if (isDarkTheme) Modifier.background(cardBg).border(BorderStroke(1.dp, cardBorder), cardShape)
+                  else Modifier.background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.urdufonts.app.ui.theme.HeaderWash, com.urdufonts.app.ui.theme.CreamWash))))
             .padding(
                 start = Dimens.space12,
                 top = Dimens.space12,
@@ -81,7 +83,7 @@ fun UrduCanvasPromoCard(
                 contentDescription = stringResource(Res.string.urdu_canvas_app_name),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(44.dp)
                     .clip(iconShape)
             )
 
@@ -92,19 +94,19 @@ fun UrduCanvasPromoCard(
             ) {
                 Text(
                     text = if (fontName != null) "Design with $fontName" else stringResource(Res.string.promo_urdu_canvas_title),
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = titleColor,
+                    color = if (isDarkTheme) titleColor else com.urdufonts.app.ui.theme.Ink,
                     fontFamily = NunitoFontFamily,
-                    lineHeight = 14.sp
+                    lineHeight = 19.sp
                 )
                 Text(
                     text = if (fontName != null) "Make posts and posters in Urdu Canvas" else stringResource(Res.string.promo_urdu_canvas_subtitle),
-                    fontSize = 12.sp,
+                    fontSize = 12.5.sp,
                     fontWeight = FontWeight.Normal,
-                    color = subtitleColor,
+                    color = if (isDarkTheme) subtitleColor else com.urdufonts.app.ui.theme.GreyColor,
                     fontFamily = NunitoFontFamily,
-                    lineHeight = 12.sp
+                    lineHeight = 16.sp
                 )
             }
 
@@ -115,12 +117,8 @@ fun UrduCanvasPromoCard(
                     .clip(buttonShape)
                     .background(androidx.compose.ui.graphics.Color.White)
                     .border(BorderStroke(1.dp, com.urdufonts.app.ui.theme.DarkGreen), buttonShape)
-                    .padding(
-                        start = Dimens.space12,
-                        top = Dimens.space8,
-                        end = Dimens.space8,
-                        bottom = Dimens.space8
-                    ),
+                    .height(34.dp)
+                    .padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Row(
@@ -130,15 +128,9 @@ fun UrduCanvasPromoCard(
                     Text(
                         text = stringResource(Res.string.promo_open_app),
                         color = com.urdufonts.app.ui.theme.DarkGreen,
-                        fontSize = 12.sp,
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         fontFamily = NunitoFontFamily
-                    )
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_chevron_right),
-                        contentDescription = null,
-                        tint = com.urdufonts.app.ui.theme.DarkGreen,
-                        modifier = Modifier.size(14.dp)
                     )
                 }
             }

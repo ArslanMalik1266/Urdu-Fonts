@@ -253,6 +253,7 @@ fun SplashScreen(
     val adManager: com.urdufonts.app.ads.AdManager = org.koin.compose.koinInject()
     var isBrandingVisible by remember { mutableStateOf(false) }
     var isBadgesVisible by remember { mutableStateOf(false) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
 
     // Whatever path leaves the splash (ad dismissed, no ad, onboarding, back), it is no longer a
     // loading screen, so the app-open marker must be cleared
@@ -262,6 +263,11 @@ fun SplashScreen(
 
     LaunchedEffect(Unit) {
         val splashStart = kotlin.time.TimeSource.Monotonic.markNow()
+        // The splash stays at least 3 s; an ad that already took longer leaves at once
+        val leave: () -> Unit = {
+            val wait = MIN_SPLASH_MS - splashStart.elapsedNow().inWholeMilliseconds
+            if (wait <= 0) onNavigateNext() else scope.launch { delay(wait); onNavigateNext() }
+        }
         if (com.urdufonts.app.platform.AppBuildConfig.isDebug) com.urdufonts.app.platform.AppLog.d("WebsCareAds", "Splash on screen")
         // Preload App Open Ad ONLY if user has completed onboarding and is going directly to Home Screen
         if (isOnboardingCompleted && activity != null) {
@@ -288,12 +294,10 @@ fun SplashScreen(
             }
             // The splash is still on screen here, so it is a genuine loading surface for the app-open ad;
             // no ad → continues to Home once the library gives up
-            adManager.showSplashAppOpen(activity) {
-                onNavigateNext()
-            }
+            adManager.showSplashAppOpen(activity) { leave() }
         } else {
             com.urdufonts.app.platform.AppLog.d("WebsCareAdsLog", "SplashScreen -> First-time user detected. Navigating to Onboarding cleanly without App Open Ad.")
-            onNavigateNext()
+            leave()
         }
     }
 
@@ -441,3 +445,6 @@ fun SplashScreen(
         }
     }
 }
+
+/** Shortest time the splash is on screen, ad or no ad. */
+private const val MIN_SPLASH_MS = 3_000L

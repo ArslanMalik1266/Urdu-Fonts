@@ -78,7 +78,7 @@ fun DownloadLimitBottomSheet(
                     .width(40.dp)
                     .height(4.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFE0E0E0))
+                    .background(Color(0xFFDCE5DF))
             )
         }
     ) {

@@ -21,11 +21,12 @@ class MyApplication : Application(), coil3.SingletonImageLoader.Factory {
             isDebug = BuildConfig.DEBUG
         )
         startKoin {
-            androidLogger(Level.DEBUG)
+            androidLogger(if (BuildConfig.DEBUG) Level.INFO else Level.ERROR)
             androidContext(this@MyApplication)
             modules(appModule)
         }
-        File(cacheDir, "font_previews").deleteRecursively()
+        // Off the main thread: it must not hold up the first frame
+        Thread { File(cacheDir, "font_previews").deleteRecursively() }.start()
         // The two channels the IAP backend sends its pushes to
         com.urdufonts.app.data.iap.push.PushSetup.createChannels(this)
         getKoin().get<AppInitViewModel>()

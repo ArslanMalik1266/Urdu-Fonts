@@ -35,16 +35,19 @@ fun FontItemCard(
     onDownloadClick: (FontItem) -> Unit,
     onFontClick: () -> Unit,
     modifier: Modifier = Modifier,
-    showDivider: Boolean = true
+    showDivider: Boolean = true,
+    patternIndex: Int = 0
 ) {
     Card(
         modifier = modifier
             .fillMaxWidth()
             .addPressEffect { onFontClick() },
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         border = androidx.compose.foundation.BorderStroke(1.dp, com.urdufonts.app.ui.theme.LineColor)
     ) {
+      // The design's off-white fill and faint star pattern
+      androidx.compose.foundation.layout.Box(modifier = Modifier.cardPattern(patternIndex)) {
         Column(
             modifier = Modifier
                 .padding(
@@ -57,6 +60,7 @@ fun FontItemCard(
             FontItemHeader(fontItem = fontItem)
             FontItemPreview(fontItem = fontItem, onDownloadClick = onDownloadClick)
         }
+      }
     }
 }
 
@@ -152,7 +156,9 @@ private fun FontItemPreview(
             modifier = Modifier
                 .weight(1f)
                 .height(36.dp),
-            alignment = Alignment.CenterEnd
+            alignment = Alignment.CenterEnd,
+            // Same green as the Styles and Categories samples
+            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(com.urdufonts.app.ui.theme.DarkGreen)
         )
     }
 }

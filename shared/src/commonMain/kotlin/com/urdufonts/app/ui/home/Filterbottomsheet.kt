@@ -14,7 +14,11 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -34,6 +38,8 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -104,6 +110,11 @@ fun FilterBottomSheet(
     var isStylesOpen by remember { mutableStateOf(true) }
     // Full-list picker shown inside the sheet: "category", "style" or null
     var picker by remember { mutableStateOf<String?>(null) }
+    // No fades: the view switches at once and only the sheet's height animates
+    val displayed = picker
+    // Natural height of the filters view, measured once before "See all" is ever opened
+    var filtersHeight by remember { mutableStateOf(androidx.compose.ui.unit.Dp.Unspecified) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
 
     // Option 2 (Sequential): When Styles grid expands, wait for expansion animation to finish, then smoothly auto-scroll down
     LaunchedEffect(uiState.isStylesGridExpanded) {
@@ -122,40 +133,71 @@ fun FilterBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = Color.White,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
-        dragHandle = {
+        containerColor = Color.Transparent,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        // The handle is drawn inside the sheet, so the green wash starts at the very top edge
+        dragHandle = null,
+        // The sheet's own white reaches under the navigation bar
+        contentWindowInsets = { androidx.compose.foundation.layout.WindowInsets(0) }
+    ) {
+        val sheetHeight by androidx.compose.animation.core.animateDpAsState(
+            targetValue = if (picker != null) targetSheetHeight else filtersHeight.takeIf { it != androidx.compose.ui.unit.Dp.Unspecified } ?: targetSheetHeight,
+            animationSpec = androidx.compose.animation.core.tween(SHEET_RESIZE_MS, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+            label = "sheetHeight"
+        )
+        val washEnd = with(androidx.compose.ui.platform.LocalDensity.current) { 120.dp.toPx() }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .onSizeChanged {
+                    if (displayed == null && picker == null && filtersHeight == androidx.compose.ui.unit.Dp.Unspecified) {
+                        filtersHeight = with(density) { it.height.toDp() }
+                    }
+                }
+                .then(
+                    if (filtersHeight == androidx.compose.ui.unit.Dp.Unspecified) Modifier
+                    else Modifier.height(sheetHeight)
+                )
+                .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                // Design: #E8F5EB at the top edge to white at 120dp
+                .background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        0f to com.urdufonts.app.ui.theme.HeaderWash, 1f to Color.White, endY = washEnd
+                    )
+                )
+        ) {
             Box(
                 modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
                     .padding(top = 12.dp, bottom = 4.dp)
                     .width(40.dp)
                     .height(4.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFE0E0E0))
+                    .background(Color(0xFF91B99C))
             )
-        }
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .then(if (picker != null) Modifier.height(targetSheetHeight) else Modifier)
-                .background(
-                    androidx.compose.ui.graphics.Brush.verticalGradient(
-                        0f to com.urdufonts.app.ui.theme.HeaderWash, 0.25f to Color.White
+            // All three views stay composed; only the one on screen is placed and drawn.
+            // Nothing is built when switching, so the new view can fade in right away.
+            val resizing = filtersHeight != androidx.compose.ui.unit.Dp.Unspecified
+            Box(Modifier.fillMaxWidth().then(if (resizing) Modifier.weight(1f) else Modifier)) {
+            listOf("category", "style").forEach { kind ->
+                val isCategory = kind == "category"
+                Box(
+                    if (displayed == kind) Modifier.fillMaxWidth().fillMaxHeight()
+                   else Modifier.hiddenButComposed()
+                ) {
+                    ClassifierPicker(
+                        title = if (isCategory) "Category" else "Style",
+                        items = if (isCategory) uiState.availableCategories else uiState.availableStyles,
+                        selected = if (isCategory) uiState.selectedCategories else uiState.selectedStyles,
+                        onToggle = if (isCategory) onToggleCategory else onToggleStyle,
+                        onBack = { picker = null }
                     )
-                )
-        ) {
-            if (picker != null) {
-                val isCategory = picker == "category"
-                ClassifierPicker(
-                    title = if (isCategory) "Category" else "Style",
-                    items = if (isCategory) uiState.availableCategories else uiState.availableStyles,
-                    selected = if (isCategory) uiState.selectedCategories else uiState.selectedStyles,
-                    onToggle = if (isCategory) onToggleCategory else onToggleStyle,
-                    onBack = { picker = null }
-                )
-                return@Column
+                }
             }
+            Column(
+                if (displayed == null) Modifier
+               else Modifier.hiddenButComposed()
+            ) {
             // Header
             Row(
                 modifier = Modifier
@@ -171,15 +213,16 @@ fun FilterBottomSheet(
                     color = HeadingBlackColor,
                     fontFamily = NunitoFontFamily
                 )
-                TextButton(onClick = onClearAll) {
-                    Text(
-                        text = "Reset",
-                        color = GreyColor,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        fontFamily = NunitoFontFamily
-                    )
-                }
+                Text(
+                    text = "Reset",
+                    color = GreyColor,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    fontFamily = NunitoFontFamily,
+                    modifier = Modifier
+                        .addPressEffect(onClick = onClearAll)
+                        .padding(horizontal = 12.dp, vertical = 12.dp)
+                )
             }
 
             Column(modifier = Modifier.verticalScroll(scrollState, enabled = false)) {
@@ -216,35 +259,42 @@ fun FilterBottomSheet(
                 }
             }
 
-            // Apply button (Fixed at the bottom with thin visual divider separator)
-            Column(
+            }
+            }
+
+            // One button for both views, always at the bottom of the sheet; only its text changes
+            val pickerSelected = when (displayed) {
+                "category" -> uiState.selectedCategories.size
+                "style" -> uiState.selectedStyles.size
+                else -> 0
+            }
+            val total = uiState.totalSelectedFilters
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color.White)
+                    .navigationBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 16.dp)
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 16.dp)
+                        .height(56.dp)
+                        .addPressEffect { if (displayed != null) picker = null else onApplyFilters() }
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(AppColor),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp)
-                            .addPressEffect { onApplyFilters() }
-                            .clip(RoundedCornerShape(26.dp))
-                            .background(AppColor),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        val total = uiState.totalSelectedFilters
-                        Text(
-                            text = if (total > 0) "Show fonts ($total ${if (total == 1) "filter" else "filters"})" else "Show all fonts",
-                            color = Color.White,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            fontFamily = NunitoFontFamily
-                        )
-                    }
+                    Text(
+                        text = when {
+                            displayed != null -> if (pickerSelected == 0) "Done" else "Done ($pickerSelected)"
+                            total > 0 -> "Show fonts ($total ${if (total == 1) "filter" else "filters"})"
+                            else -> "Show all fonts"
+                        },
+                        color = Color.White,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = NunitoFontFamily
+                    )
                 }
             }
         }
@@ -253,6 +303,14 @@ fun FilterBottomSheet(
 
 
 // ─── Section header with ic_arrow_up / ic_arrow_down drawable ─────────────────
+
+/** Composed and measured (so it stays ready), but takes no space and is never drawn. */
+private fun Modifier.hiddenButComposed(): Modifier = this.layout { m, c ->
+    m.measure(c.copy(minHeight = 0, maxHeight = if (c.hasBoundedHeight) c.maxHeight else 2000))
+    layout(0, 0) {}
+}
+
+private const val SHEET_RESIZE_MS = 280
 
 @Composable
 private fun FilterSectionHeader(
@@ -264,11 +322,7 @@ private fun FilterSectionHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick
-            )
+            .addPressEffect(onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 16.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -597,17 +651,28 @@ private fun PillRowSection(
                 modifier = Modifier.weight(1f)
             )
             if (seeAll != null) {
-                Text(
-                    text = "See all ${seeAll.first}  ›",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = AppColor,
-                    fontFamily = NunitoFontFamily,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .clickable(onClick = seeAll.second)
+                        .addPressEffect(onClick = seeAll.second)
                         .padding(horizontal = 4.dp, vertical = 4.dp)
-                )
+                ) {
+                    Text(
+                        text = "See all ${seeAll.first}",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = AppColor,
+                        fontFamily = NunitoFontFamily
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    androidx.compose.material3.Icon(
+                        painter = org.jetbrains.compose.resources.painterResource(com.urdufonts.app.resources.Res.drawable.ic_chevron_right),
+                        contentDescription = null,
+                        tint = AppColor,
+                        modifier = Modifier.size(14.dp)
+                    )
+                }
             }
         }
         Spacer(modifier = Modifier.height(10.dp))
@@ -627,16 +692,17 @@ private fun PillChip(label: String, selected: Boolean, square: Boolean = false, 
         modifier = Modifier
             .clip(shape)
             .background(if (selected) com.urdufonts.app.ui.theme.Mint else Color.White)
-            .border(1.dp, if (selected) com.urdufonts.app.ui.theme.AppColor else com.urdufonts.app.ui.theme.LineColor, shape)
-            .clickable(onClick = onClick)
-            .then(if (square) Modifier.size(width = 40.dp, height = 36.dp) else Modifier.padding(horizontal = 16.dp, vertical = 8.dp)),
+            // Design: selected pills get a soft green border, like Home's chips
+            .border(1.dp, if (selected) Color(0xFF94CDA3) else com.urdufonts.app.ui.theme.LineColor, shape)
+            .addPressEffect(onClick = onClick)
+            .then(if (square) Modifier.size(width = 40.dp, height = 36.dp) else Modifier.height(36.dp).padding(horizontal = 16.dp)),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = label,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Medium,
-            color = if (selected) AppColor else HeadingBlackColor,
+            fontSize = 13.5.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = if (selected) com.urdufonts.app.ui.theme.DarkGreen else HeadingBlackColor,
             fontFamily = NunitoFontFamily
         )
     }
@@ -654,7 +720,7 @@ private fun SeeAllLink(count: Int, onClick: () -> Unit) {
         modifier = Modifier
             .padding(horizontal = 20.dp, vertical = 4.dp)
             .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick)
+            .addPressEffect(onClick = onClick)
             .padding(vertical = 6.dp, horizontal = 4.dp)
     )
 }
@@ -681,7 +747,7 @@ private fun ClassifierPicker(
                 text = "\u2039",
                 fontSize = 30.sp,
                 color = HeadingBlackColor,
-                modifier = Modifier.clip(RoundedCornerShape(20.dp)).clickable(onClick = onBack).padding(horizontal = 12.dp)
+                modifier = Modifier.clip(RoundedCornerShape(20.dp)).addPressEffect(onClick = onBack).padding(horizontal = 12.dp)
             )
             Text(
                 text = title,
@@ -691,9 +757,12 @@ private fun ClassifierPicker(
                 fontFamily = NunitoFontFamily,
                 modifier = Modifier.weight(1f)
             )
-            TextButton(onClick = { selected.toList().forEach(onToggle) }, enabled = selected.isNotEmpty()) {
-                Text("Clear", color = if (selected.isNotEmpty()) AppColor else GreyColor, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, fontFamily = NunitoFontFamily)
-            }
+            Text(
+                "Clear", color = if (selected.isNotEmpty()) AppColor else GreyColor, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, fontFamily = NunitoFontFamily,
+                modifier = Modifier
+                    .addPressEffect(enabled = selected.isNotEmpty()) { selected.toList().forEach(onToggle) }
+                    .padding(horizontal = 12.dp, vertical = 12.dp)
+            )
         }
         val fieldShape = RoundedCornerShape(24.dp)
         Row(
@@ -726,7 +795,7 @@ private fun ClassifierPicker(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { onToggle(item.slug) }
+                        .addPressEffect { onToggle(item.slug) }
                         .padding(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -757,24 +826,6 @@ private fun ClassifierPicker(
                 }
                 HorizontalDivider(thickness = 1.dp, color = com.urdufonts.app.ui.theme.LineColor, modifier = Modifier.padding(start = 20.dp))
             }
-        }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 12.dp)
-                .height(52.dp)
-                .clip(RoundedCornerShape(26.dp))
-                .background(AppColor)
-                .clickable(onClick = onBack),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = if (selected.isEmpty()) "Done" else "Done (${selected.size})",
-                color = Color.White,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = NunitoFontFamily
-            )
         }
     }
 }

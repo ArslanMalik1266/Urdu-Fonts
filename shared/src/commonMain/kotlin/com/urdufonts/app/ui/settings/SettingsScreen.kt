@@ -1,5 +1,6 @@
 package com.urdufonts.app.ui.settings
 
+import com.urdufonts.app.ui.util.headerWash
 import org.jetbrains.compose.resources.DrawableResource
 import com.urdufonts.app.resources.*
 import androidx.compose.runtime.LaunchedEffect
@@ -80,12 +81,12 @@ private fun Modifier.settingsCardStyle(): Modifier = this
     .background(Color.White)
     .border(BorderStroke(1.dp, CardBorderColor), SettingsCardShape)
 private val GreenAccent = Color(0xFF18A73E)
-private val DarkGreenAccent = Color(0xFF006D2C)
+private val DarkGreenAccent = Color(0xFF00642B)
 private val SoftGreenIconBg = Color(0xFFEAF6EE)
-private val IconTintGreen = Color(0xFF006D2C)
-private val CardBorderColor = Color(0xFFEDEDED)
-private val SectionTitleColor = Color(0xFF6B6B6B)
-private val DividerColor = Color(0xFFEDEDED)
+private val IconTintGreen = Color(0xFF00642B)
+private val CardBorderColor = Color(0xFFDCE5DF)
+private val SectionTitleColor = Color(0xFF687B72)
+private val DividerColor = Color(0xFFDCE5DF)
 private val ChevronColor = Color(0xFFB4BAB5)
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -142,14 +143,15 @@ fun SettingsScreen(
     val showSubIcon = userEntitlements.activeSubscriptionType != com.urdufonts.app.domain.models.SubscriptionType.LIFETIME
 
     Scaffold(
-        containerColor = BackgroundColor,
+        modifier = Modifier.then(Modifier.headerWash()),
+        containerColor = Color.Transparent,
         topBar = {
             SimpleTopAppBar(
                 title = "Settings",
                 onBackClick = null,
                 onSubscriptionClick = onNavigateToSubscription,
                 showSubscriptionIcon = true,
-                containerColor = BackgroundColor
+                containerColor = Color.Transparent
             )
         }
     ) { innerPadding ->
@@ -335,7 +337,7 @@ private fun SettingsUserCard(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(CircleShape)
-                        .background(if (isLoggedIn || activePlanType != null) Color(0xFF006D2C) else Color(0xFFF0F2EF)),
+                        .background(if (isLoggedIn || activePlanType != null) Color(0xFF00642B) else Color(0xFFF0F2EF)),
                     contentAlignment = Alignment.Center
                 ) {
                     if (isLoggedIn && !profileImageUrl.isNullOrBlank()) {
@@ -356,20 +358,20 @@ private fun SettingsUserCard(
                         Image(
                             painter = painterResource(Res.drawable.ic_drawer_profile),
                             contentDescription = null,
-                            colorFilter = ColorFilter.tint(Color(0xFF6B6B6B)),
+                            colorFilter = ColorFilter.tint(Color(0xFF687B72)),
                             modifier = Modifier.size(24.dp)
                         )
                     }
                 }
 
-                val planSubtitleText = when (activePlanType) {
+                val planSubtitleText = if (isLoggedIn && userSubtitle.contains('@')) userSubtitle else when (activePlanType) {
                     com.urdufonts.app.domain.models.SubscriptionType.LIFETIME -> "Lifetime Access Active"
                     com.urdufonts.app.domain.models.SubscriptionType.LEGACY -> "Premium Plan Active"
                     com.urdufonts.app.domain.models.SubscriptionType.BASIC,
                     com.urdufonts.app.domain.models.SubscriptionType.PRO,
                     com.urdufonts.app.domain.models.SubscriptionType.BUSINESS -> "${activePlanType.displayName} Plan Active"
                     null -> if (isLoggedIn) {
-                        if (userSubtitle.isNotBlank() && userSubtitle != "Access premium Urdu fonts") userSubtitle else "Free Plan"
+                        if (userSubtitle.isNotBlank() && userSubtitle != "Access premium Urdu fonts") userSubtitle else ""
                     } else {
                         userSubtitle.ifBlank { "Access premium Urdu fonts" }
                     }
@@ -379,26 +381,26 @@ private fun SettingsUserCard(
                     androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = if (isLoggedIn && !userName.isNullOrBlank()) userName else "Join Urdu Fonts",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
                             color = HeadingBlackColor,
                             fontFamily = NunitoFontFamily,
                             maxLines = 1,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f, fill = false)
+                            modifier = Modifier.weight(1f)
                         )
                         if (activePlanType != null) {
                             Spacer(modifier = Modifier.padding(start = 8.dp))
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .background(Color(0xFFF5C84C))
-                                    .padding(horizontal = 8.dp, vertical = 2.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFFFFDF67))
+                                    .padding(horizontal = 12.dp, vertical = 4.dp)
                             ) {
                                 Text(
                                     text = activePlanType.displayName,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
                                     color = HeadingBlackColor,
                                     fontFamily = NunitoFontFamily
                                 )
@@ -407,9 +409,10 @@ private fun SettingsUserCard(
                     }
                     Text(
                         text = planSubtitleText,
-                        fontSize = 12.sp,
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.Normal,
-                        color = Color(0xFF8B928D),
+                        color = com.urdufonts.app.ui.theme.GreyColor,
+                        maxLines = 1,
                         fontFamily = NunitoFontFamily
                     )
 
@@ -463,13 +466,13 @@ private fun SettingsUserCard(
                         .fillMaxWidth()
                         .addPressEffect { onManageSubscription() }
                         .clip(CircleShape)
-                        .border(BorderStroke(1.2.dp, GreenAccent), CircleShape)
-                        .padding(vertical = 10.dp)
+                        .border(BorderStroke(1.dp, DarkGreenAccent.copy(alpha = 0.35f)), CircleShape)
+                        .height(48.dp)
                 ) {
                     Text(
                         text = "Manage subscription",
                         color = DarkGreenAccent,
-                        fontSize = 14.sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         fontFamily = NunitoFontFamily
                     )
@@ -570,7 +573,7 @@ private fun SettingsRow(
             HorizontalDivider(
                 color = DividerColor,
                 thickness = 1.dp,
-                modifier = Modifier.padding(start = 58.dp)
+                modifier = Modifier.padding(horizontal = 16.dp)
             )
         }
     }
@@ -623,8 +626,8 @@ private fun SettingsSwitchRow(
                 modifier = Modifier.scale(0.8f),
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
-                    checkedTrackColor = GreenAccent,
-                    checkedBorderColor = GreenAccent,
+                    checkedTrackColor = DarkGreenAccent,
+                    checkedBorderColor = DarkGreenAccent,
                     uncheckedThumbColor = Color.White,
                     uncheckedTrackColor = DividerColor,
                     uncheckedBorderColor = CardBorderColor
@@ -636,7 +639,7 @@ private fun SettingsSwitchRow(
             HorizontalDivider(
                 color = DividerColor,
                 thickness = 1.dp,
-                modifier = Modifier.padding(start = 58.dp)
+                modifier = Modifier.padding(horizontal = 16.dp)
             )
         }
     }
@@ -696,7 +699,7 @@ private fun MoreAppApiRow(
             Text(
                 text = "↗",
                 fontSize = 16.sp,
-                color = Color(0xFF6B6B6B)
+                color = Color(0xFF687B72)
             )
         }
 
@@ -704,7 +707,7 @@ private fun MoreAppApiRow(
             HorizontalDivider(
                 color = DividerColor,
                 thickness = 1.dp,
-                modifier = Modifier.padding(start = 58.dp)
+                modifier = Modifier.padding(horizontal = 16.dp)
             )
         }
     }
@@ -795,7 +798,7 @@ private fun ClearCacheConfirmationDialog(
                             .weight(1f)
                             .addPressEffect { onDismiss() }
                             .clip(RoundedCornerShape(12.dp))
-                            .border(1.dp, Color(0xFFEEEEEE), RoundedCornerShape(12.dp))
+                            .border(1.dp, Color(0xFFDCE5DF), RoundedCornerShape(12.dp))
                             .padding(vertical = 12.dp)
                     ) {
                         Text(

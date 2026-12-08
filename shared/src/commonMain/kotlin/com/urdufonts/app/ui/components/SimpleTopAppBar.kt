@@ -51,7 +51,7 @@ fun SimpleTopAppBar(
             Text(
                 text = title,
                 fontSize = 22.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 color = HeadingBlackColor,
                 fontFamily = NunitoFontFamily
             )

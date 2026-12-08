@@ -115,8 +115,8 @@ fun CategoriesScreen(
                                     top = 8.dp,
                                     bottom = 80.dp
                                 ),
-                                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(16.dp)
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                  visibleCategories.forEachIndexed { index, category ->
                                      item(
@@ -127,7 +127,8 @@ fun CategoriesScreen(
                                          // A staggered alpha fade made the green previews look grey for ~200ms.
                                          CategoryItemCard(
                                              category = category,
-                                             onClick = { onCategoryClick(category) }
+                                             onClick = { onCategoryClick(category) },
+                                             patternIndex = index
                                          )
                                      }
                                      // Medium native after 2 rows (4 tiles, 2 per row), then after every 7 rows (14 tiles)

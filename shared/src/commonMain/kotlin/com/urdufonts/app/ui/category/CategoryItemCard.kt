@@ -1,5 +1,6 @@
 package com.urdufonts.app.ui.category
 
+import com.urdufonts.app.ui.components.cardPattern
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -55,7 +56,8 @@ private val TranslucentTransitionColor = Color(0xFFF9FDFB)          // Smooth tr
 fun CategoryItemCard(
     category: CategoryItem,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    patternIndex: Int = 0
 ) {
     com.urdufonts.app.ui.util.LogItemRender("CategoriesScreen", category.id, category.title)
     Column(
@@ -67,16 +69,16 @@ fun CategoryItemCard(
             }
             // Figma drop shadow + 2 inner shadows + white border, pre-rendered once and shared by all cards
             .clip(CardCornerShape)
-            .background(androidx.compose.ui.graphics.Color.White)
+            .cardPattern(patternIndex)
             .border(1.dp, com.urdufonts.app.ui.theme.LineColor, CardCornerShape)
-            .padding(horizontal = 12.dp, vertical = 12.dp),
+            .padding(horizontal = 12.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
             text = category.title.replaceFirstChar { it.uppercase() },
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
             color = HeadingBlackColor,
             textAlign = TextAlign.Start,
             fontFamily = NunitoFontFamily,

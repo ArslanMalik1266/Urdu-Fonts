@@ -1,5 +1,6 @@
 package com.urdufonts.app.ui.style
 
+import com.urdufonts.app.ui.components.cardPattern
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +35,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.graphicsLayer
 
-private val StyleCardShape = RoundedCornerShape(12.dp)
+private val StyleCardShape = RoundedCornerShape(16.dp)
 private val StyleCardBackgroundBrush = Brush.horizontalGradient(
     colors = listOf(
         Color(0xFFFFFFFF),
@@ -50,7 +51,8 @@ private val StyleCardBackgroundBrush = Brush.horizontalGradient(
 fun StyleItemCard(
     style: StyleItem,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    patternIndex: Int = 0
 ) {
     com.urdufonts.app.ui.util.LogItemRender("StylesScreen", style.id, style.title)
 
@@ -62,13 +64,13 @@ fun StyleItemCard(
                 onClick()
             }
             .clip(StyleCardShape)
-            .background(androidx.compose.ui.graphics.Color.White)
+            .cardPattern(patternIndex)
             .border(
                 width = 1.dp,
                 color = com.urdufonts.app.ui.theme.LineColor,
                 shape = StyleCardShape
             )
-            .padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
+            .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
         contentAlignment = Alignment.CenterStart
     ) {
         Row(
@@ -79,7 +81,7 @@ fun StyleItemCard(
             Text(
                 text = style.title.replaceFirstChar { it.uppercase() },
                 fontSize = 15.sp,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.SemiBold,
                 color = HeadingBlackColor,
                 lineHeight = 20.sp,
                 fontFamily = NunitoFontFamily

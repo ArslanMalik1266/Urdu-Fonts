@@ -10,4 +10,5 @@
     <color name="app_primary">#FF18A63E</color>
     <color name="notification_accent">#FF18A63E</color>
     <color name="bg_stroke">#1A000000</color>
+    <color name="splash_wash">#FFF3F8ED</color>
 </resources>

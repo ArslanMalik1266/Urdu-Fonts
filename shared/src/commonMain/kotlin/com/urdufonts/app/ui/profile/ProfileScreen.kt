@@ -1,5 +1,6 @@
 package com.urdufonts.app.ui.profile
 
+import com.urdufonts.app.ui.util.headerWash
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import org.jetbrains.compose.resources.DrawableResource
@@ -162,12 +163,13 @@ internal fun ProfileScreenInternal(
     reset: ResetActions = ResetActions()
 ) {
     Scaffold(
-        containerColor = Color.White,
+        modifier = Modifier.then(Modifier.headerWash()),
+        containerColor = Color.Transparent,
         topBar = {
             com.urdufonts.app.ui.components.SimpleTopAppBar(
                 title = "Profile",
                 onBackClick = onBackClick,
-                containerColor = Color.White
+                containerColor = Color.Transparent
             )
         }
     ) { innerPadding ->
@@ -176,15 +178,6 @@ internal fun ProfileScreenInternal(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            Image(
-                painter = painterResource(Res.drawable.drawar_bg),
-                contentDescription = null,
-                contentScale = ContentScale.FillBounds,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight(0.4f)
-                    .align(Alignment.BottomCenter)
-            )
 
             DeletionScheduledDialog()
             Column(
@@ -220,7 +213,7 @@ internal fun ProfileScreenInternal(
                 .padding(bottom = 80.dp)
         )
 
-        ProfileFooter(modifier = Modifier.align(Alignment.BottomCenter))
+        ProfileFooter(showDeleteAccount = uiState.isLoggedIn, modifier = Modifier.align(Alignment.BottomCenter))
     }
 }
 }
@@ -293,7 +286,7 @@ private fun LoggedInContent(
             text = uiState.userName,
             fontSize = 20.sp,
             fontFamily = NunitoFontFamily,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
             color = com.urdufonts.app.ui.theme.Ink
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -307,14 +300,14 @@ private fun LoggedInContent(
             Spacer(modifier = Modifier.width(6.dp))
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(if (planName != null) com.urdufonts.app.ui.theme.YellowColor else com.urdufonts.app.ui.theme.Mint)
-                    .padding(horizontal = 8.dp, vertical = 2.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(if (planName != null) Color(0xFFFFDF67) else com.urdufonts.app.ui.theme.Mint)
+                    .padding(horizontal = 10.dp, vertical = 3.dp)
             ) {
                 Text(
                     text = planName ?: "Free",
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     fontFamily = NunitoFontFamily,
                     color = com.urdufonts.app.ui.theme.Ink
                 )
@@ -347,10 +340,10 @@ private fun LoggedInContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .addPressEffect() { showLogoutDialog = true }
-                .clip(RoundedCornerShape(26.dp))
+                .height(56.dp)
+                .clip(RoundedCornerShape(50))
                 .background(Color.White)
-                .border(1.dp, RedColor.copy(alpha = 0.6f), RoundedCornerShape(26.dp))
-                .padding(vertical = 14.dp)
+                .border(1.dp, RedColor.copy(alpha = 0.35f), RoundedCornerShape(50))
         ) {
             androidx.compose.foundation.layout.Row(
                 verticalAlignment = Alignment.CenterVertically
@@ -372,8 +365,6 @@ private fun LoggedInContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
-        DeleteAccountLink()
 
         if (showLogoutDialog) {
             LogoutConfirmationDialog(
@@ -626,7 +617,7 @@ private fun LoggedOutContent(
                         modifier = Modifier
                             .weight(1f)
                             .height(1.dp)
-                            .background(Color(0xFFEEEEEE))
+                            .background(Color(0xFFDCE5DF))
                     )
                     Text(
                         text = "OR",
@@ -639,7 +630,7 @@ private fun LoggedOutContent(
                         modifier = Modifier
                             .weight(1f)
                             .height(1.dp)
-                            .background(Color(0xFFEEEEEE))
+                            .background(Color(0xFFDCE5DF))
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -653,7 +644,7 @@ private fun LoggedOutContent(
                             }
                         }
                         .clip(RoundedCornerShape(12.dp))
-                        .border(1.dp, Color(0xFFEEEEEE), RoundedCornerShape(12.dp))
+                        .border(1.dp, Color(0xFFDCE5DF), RoundedCornerShape(12.dp))
                         .padding(vertical = 12.dp),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
@@ -923,7 +914,7 @@ private fun OtpVerificationContent(
                             )
                             .border(
                                 width = 1.dp,
-                                color = if (isFocusedCell) AppColor else Color(0xFFEEEEEE),
+                                color = if (isFocusedCell) AppColor else Color(0xFFDCE5DF),
                                 shape = RoundedCornerShape(10.dp)
                             )
                             .clickable(
@@ -1204,7 +1195,7 @@ private fun ProfileReadOnlyField(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(8.dp))
                 .background(Color(0xFFF7F7F7))
-                .border(1.dp, Color(0xFFEEEEEE), RoundedCornerShape(8.dp))
+                .border(1.dp, Color(0xFFDCE5DF), RoundedCornerShape(8.dp))
                 .padding(horizontal = 14.dp, vertical = 12.dp)
         ) {
             Text(
@@ -1285,36 +1276,25 @@ private fun ProfileInputField(
 }
 
 @Composable
-private fun ProfileFooter(modifier: Modifier = Modifier) {
-    Box(
+private fun ProfileFooter(showDeleteAccount: Boolean, modifier: Modifier = Modifier) {
+    // Design: "Delete my account" sits at the bottom, just above the version line
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .padding(bottom = 24.dp),
-        contentAlignment = Alignment.Center
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        androidx.compose.foundation.layout.Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "Urdu Fonts App",
-                fontSize = 11.sp,
-                color = DarkGreen,
-                fontFamily = NunitoFontFamily,
-                fontWeight = FontWeight.Medium
-            )
-            Text(
-                text = "  |  ",
-                fontSize = 11.sp,
-                color = GreyColor.copy(alpha = 0.3f),
-                fontFamily = NunitoFontFamily
-            )
-            Text(
-                text = "Version 1.0.0",
-                fontFamily = NunitoFontFamily,
-                fontSize = 11.sp,
-                color = GreyColor
-            )
+        if (showDeleteAccount) {
+            DeleteAccountLink()
+            Spacer(modifier = Modifier.height(12.dp))
         }
+        // Design: one grey line
+        Text(
+            text = "Urdu Fonts App · Version 1.0.0",
+            fontSize = 13.sp,
+            color = GreyColor,
+            fontFamily = NunitoFontFamily
+        )
     }
 }
 
@@ -1389,7 +1369,7 @@ private fun LogoutConfirmationDialog(
                             .weight(1f)
                             .addPressEffect() { onDismiss() }
                             .clip(RoundedCornerShape(12.dp))
-                            .border(1.dp, Color(0xFFEEEEEE), RoundedCornerShape(12.dp))
+                            .border(1.dp, Color(0xFFDCE5DF), RoundedCornerShape(12.dp))
                             .padding(vertical = 12.dp)
                     ) {
                         Text(
@@ -1428,9 +1408,9 @@ private fun LogoutConfirmationDialog(
 @Composable
 private fun ProfileInfoLine(label: String, value: String) {
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-        Text(text = label, fontSize = 12.sp, fontFamily = NunitoFontFamily, color = GreyColor)
+        Text(text = label, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = NunitoFontFamily, color = GreyColor)
         Spacer(modifier = Modifier.height(2.dp))
-        Text(text = value, fontSize = 15.sp, fontFamily = NunitoFontFamily, color = com.urdufonts.app.ui.theme.Ink)
+        Text(text = value, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = NunitoFontFamily, color = com.urdufonts.app.ui.theme.Ink)
     }
 }
 

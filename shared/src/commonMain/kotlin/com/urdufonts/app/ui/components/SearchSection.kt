@@ -50,12 +50,13 @@ fun CustomSearchBar(
     onDone: () -> Unit = {}
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val borderColor = if (isFocused) AppColor.copy(alpha = 0.3f) else com.urdufonts.app.ui.theme.LineColor
+    val borderColor = if (isFocused) com.urdufonts.app.ui.theme.DarkGreen else com.urdufonts.app.ui.theme.LineColor
+    val borderWidth = if (isFocused) 1.5.dp else 1.dp
 
     val rowModifier = if (readOnly && onClick != null) {
         modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .height(52.dp)
             .softShadow(
                 shadowColor = HeadingBlackColor.copy(0.02f),
                 offsetY = (0).dp,
@@ -64,7 +65,7 @@ fun CustomSearchBar(
             )
             .clip(CircleShape)
             .background(Color.White)
-            .border(1.dp, borderColor, CircleShape)
+            .border(borderWidth, borderColor, CircleShape)
             // Plain tap, no press/scale effect on the search bar
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
@@ -75,7 +76,7 @@ fun CustomSearchBar(
     } else {
         modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .height(52.dp)
             .softShadow(
                 shadowColor = HeadingBlackColor.copy(0.02f),
                 offsetY = (0).dp,
@@ -84,7 +85,7 @@ fun CustomSearchBar(
             )
             .clip(CircleShape)
             .background(Color.White)
-            .border(1.dp, borderColor, CircleShape)
+            .border(borderWidth, borderColor, CircleShape)
             .padding(horizontal = 14.dp)
     }
 

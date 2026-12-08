@@ -90,15 +90,16 @@ fun SubscriptionBottomSheet(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(topStart = Dimens.cornerLarge, topEnd = Dimens.cornerLarge))
-                .background(Color.White)
+                .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                // Design: light green at the top, white from 180dp down
+                .background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        0f to com.urdufonts.app.ui.theme.Mint,
+                        1f to Color.White,
+                        endY = with(androidx.compose.ui.platform.LocalDensity.current) { 180.dp.toPx() }
+                    )
+                )
         ) {
-            Image(
-                painter = painterResource(Res.drawable.subscription_background),
-                contentDescription = null,
-                modifier = Modifier.matchParentSize(),
-                contentScale = ContentScale.FillBounds
-            )
 
             Column(
                 modifier = Modifier
@@ -115,7 +116,7 @@ fun SubscriptionBottomSheet(
                         .width(40.dp)
                         .height(4.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFFEDEDED))
+                        .background(Color(0xFF91B99C))
                 )
 
                 if (!uiState.isLoading && uiState.options.isEmpty()) {
@@ -126,11 +127,11 @@ fun SubscriptionBottomSheet(
 
                     Text(
                         text = stringResource(Res.string.subscription_title),
-                        fontSize = 24.sp,
-                        lineHeight = 28.sp,
+                        fontSize = 26.sp,
+                        lineHeight = 30.sp,
                         fontWeight = FontWeight.Bold,
                         fontFamily = NunitoFontFamily,
-                        color = Color(0xFF006D2C)
+                        color = Color(0xFF00642B)
                     )
 
                     Spacer(modifier = Modifier.height(Dimens.space4))

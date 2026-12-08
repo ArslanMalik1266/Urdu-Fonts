@@ -1,5 +1,12 @@
 package com.urdufonts.app.ui.onboarding
 
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.urdufonts.app.resources.*
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -60,14 +67,14 @@ fun OnboardingScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp)
+                .height(64.dp)
                 .padding(horizontal = 20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             androidx.compose.foundation.Image(
                 painter = org.jetbrains.compose.resources.painterResource(com.urdufonts.app.resources.Res.drawable.home_logo),
                 contentDescription = "Urdu Fonts",
-                modifier = Modifier.height(28.dp)
+                modifier = Modifier.wrapContentHeight()
             )
             Spacer(modifier = Modifier.weight(1f))
             if (pagerState.currentPage < pages.size - 1) {
@@ -92,18 +99,41 @@ fun OnboardingScreen(
         }
 
         // ── 2. Onboarding Page Content ───────────────────────────────────────
-        HorizontalPager(
-            state = pagerState,
+        // Where the indicator sits inside a resting page, so the pinned copy lines up with the text
+        var indicatorOffset by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
+        var pagerOrigin by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+        Box(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-        ) { position ->
-            val pageOffset = (pagerState.currentPage - position) + pagerState.currentPageOffsetFraction
-            OnboardingItem(
-                page = pages[position],
-                pageOffset = pageOffset,
-                header = { CustomPageIndicator(pageCount = pages.size, currentPage = position) }
-            )
+                .onGloballyPositioned { pagerOrigin = it.positionInRoot() }
+        ) {
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxSize()
+            ) { position ->
+                val pageOffset = (pagerState.currentPage - position) + pagerState.currentPageOffsetFraction
+                OnboardingItem(
+                    page = pages[position],
+                    pageOffset = pageOffset,
+                    header = {
+                        Box(
+                            modifier = Modifier
+                                .alpha(0f)
+                                .onGloballyPositioned {
+                                    if (position == pagerState.currentPage && pagerState.currentPageOffsetFraction == 0f) {
+                                        indicatorOffset = it.positionInRoot() - pagerOrigin
+                                    }
+                                }
+                        ) { CustomPageIndicator(pageCount = pages.size, currentPage = position) }
+                    }
+                )
+            }
+            indicatorOffset?.let { at ->
+                Box(modifier = Modifier.offset { androidx.compose.ui.unit.IntOffset(at.x.toInt(), at.y.toInt()) }) {
+                    CustomPageIndicator(pageCount = pages.size, currentPage = pagerState.targetPage)
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(32.dp))

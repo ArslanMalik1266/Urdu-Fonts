@@ -12,21 +12,22 @@ val Pink40 = Color(0xFF7D5260)
 
 
 val AppColor = Color(0xFF18A73E)
-val GreyColor = Color(0xFF6B6B6B)
-val HeadingBlackColor = Color(0xFF1F1F1F)
+val GreyColor = Color(0xFF687B72)
+val HeadingBlackColor = Color(0xFF102C22)
 val YellowColor = Color(0xFFF5C84C)
-val DarkGreen = Color(0xFF006D2C)
+val DarkGreen = Color(0xFF00642B)
 
 val BackgroundLight = Color(0xFFDEF7E9)
 val BackgroundCream = Color(0xFFFFF6DE)
 // Redesign tokens
-val Mint = Color(0xFFEAF6EE)
-val HeaderWash = Color(0xFFEFF8EE)
-val CreamWash = Color(0xFFFEFAEE)
-val Ink = Color(0xFF1F1F1F)
+// Design file colours: ink #102C22, lines #DCE5DF, secondary #687B72, green #00642B
+val Mint = Color(0xFFE8F5EB)
+val HeaderWash = Color(0xFFE8F5EB)
+val CreamWash = Color(0xFFF7F4EB)
+val Ink = Color(0xFF102C22)
 val FieldColor = Color(0xFFF8F8F8)
-val LineColor = Color(0xFFEDEDED)
-val RedColor = Color(0xFFFF1F1F)
+val LineColor = Color(0xFFDCE5DF)
+val RedColor = Color(0xFFC62828)
 
 // Urdu Canvas Promo Card Colors
 val PromoCardBgLight = Color(0xFFEAF8F0)

@@ -25,7 +25,7 @@ fun StyleItemSkeleton(
         modifier = modifier
             .fillMaxWidth()
             .height(56.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(Color.White)
             .padding(horizontal = 24.dp, vertical = 8.dp),
         contentAlignment = Alignment.CenterStart

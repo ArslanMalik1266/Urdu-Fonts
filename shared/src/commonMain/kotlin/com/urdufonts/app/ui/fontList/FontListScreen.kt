@@ -1,5 +1,7 @@
 package com.urdufonts.app.ui.fontList
 
+import com.urdufonts.app.ui.home.gapAboveWhenShown
+import com.urdufonts.app.ui.util.headerWash
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -55,13 +57,15 @@ fun FontListScreen(
     val seenItems = remember { mutableStateSetOf<Int>() }
 
     Scaffold(
+        modifier = Modifier.then(Modifier.headerWash()),
+        containerColor = Color.Transparent,
         topBar = {
             SimpleTopAppBar(
                 title = title,
                 onBackClick = onBackClick,
                 onSubscriptionClick = onSubscriptionClick,
                 showSubscriptionIcon = true,
-                containerColor = Color.White
+                containerColor = Color.Transparent
             )
         }
     ) { innerPadding ->
@@ -69,7 +73,6 @@ fun FontListScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(Color.White)
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = { focusManager.clearFocus() })
                 }
@@ -143,7 +146,8 @@ fun FontListScreen(
                                             placement = com.urdufonts.app.ads.AdPlacement.FONT_LIST_NATIVE,
                                             slot = index,
                                             nativeSize = com.urdufonts.app.ads.NativeAdSize.SMALL,
-                                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 0.dp)
+                                            // Same 12dp gap as between cards, only when an ad is actually shown
+                                            modifier = Modifier.padding(horizontal = 16.dp).gapAboveWhenShown(12.dp)
                                         )
                                     }
 

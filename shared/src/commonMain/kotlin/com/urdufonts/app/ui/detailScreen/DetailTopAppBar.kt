@@ -32,8 +32,8 @@ fun DetailTopAppBar(
         title = {
             Text(
                 text = title,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
                 color = HeadingBlackColor,
                 fontFamily = NunitoFontFamily
             )
@@ -57,7 +57,7 @@ fun DetailTopAppBar(
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = com.urdufonts.app.ui.theme.HeaderWash
+            containerColor = androidx.compose.ui.graphics.Color.Transparent
         ),
         // Same side padding as the Home and simple bars
         modifier = modifier.padding(horizontal = 4.dp)

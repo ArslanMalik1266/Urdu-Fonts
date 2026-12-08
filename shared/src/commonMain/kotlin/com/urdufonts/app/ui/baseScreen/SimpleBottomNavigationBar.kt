@@ -1,5 +1,7 @@
 package com.urdufonts.app.ui.baseScreen
 
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -33,7 +35,7 @@ fun SimpleBottomNavigationBar(
     onItemSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,
     barColor: Color = Color(0xFFFFFFFF),
-    indicatorColor: Color = AppColor,
+    indicatorColor: Color = com.urdufonts.app.ui.theme.DarkGreen,
     iconTint: Color = com.urdufonts.app.ui.theme.GreyColor,
     barHeight: Dp = 64.dp,
 ) {
@@ -98,7 +100,10 @@ fun SimpleBottomNavigationBar(
         modifier = modifier
             .fillMaxWidth()
             .height(barHeight)
+            // Design: white bar with 22dp top corners and a soft outline
+            .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
             .background(color = barColor)
+            .border(1.dp, com.urdufonts.app.ui.theme.LineColor, RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
             .layout { measurable, constraints ->
                 val width = constraints.maxWidth.toFloat()
                 if (rowWidthPx != width) rowWidthPx = width
@@ -106,15 +111,6 @@ fun SimpleBottomNavigationBar(
                 layout(placeable.width, placeable.height) { placeable.place(0, 0) }
             }
     ) {
-        // ── 1. Top Border Rail ──
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .align(Alignment.TopCenter)
-                .background(com.urdufonts.app.ui.theme.LineColor)
-        )
-
         // ── 2. Top-Aligned Indicator Pill with Physics Stretch ──
         if (positionsReady) {
             val indicatorWidth = 36.dp
@@ -141,7 +137,7 @@ fun SimpleBottomNavigationBar(
                     .height(4.dp)
                     .background(
                         color = indicatorColor,
-                        shape = RoundedCornerShape(bottomStart = 2.dp, bottomEnd = 2.dp)
+                        shape = RoundedCornerShape(bottomStart = 3.dp, bottomEnd = 3.dp)
                     )
             )
         }
@@ -178,11 +174,11 @@ fun SimpleBottomNavigationBar(
                         },
                     contentAlignment = Alignment.Center
                 ) {
-                    val currentIconRes = if (isSelected) item.selectedIcon else item.icon
+                    val currentIconRes = item.icon // stroke icon in both states; the selected one is green
                     Icon(
                         imageVector = vectorResource(currentIconRes),
                         contentDescription = item.label,
-                        tint = if (isSelected) Color.Unspecified else iconTint,
+                        tint = if (isSelected) com.urdufonts.app.ui.theme.DarkGreen else iconTint,
                         modifier = Modifier
                             .size(24.dp)
                             .graphicsLayer {

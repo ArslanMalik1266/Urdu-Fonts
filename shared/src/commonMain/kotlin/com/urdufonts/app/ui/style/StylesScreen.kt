@@ -122,7 +122,7 @@ fun StylesScreen(
                                     top = 8.dp,
                                     bottom = 80.dp
                                 ),
-                                verticalArrangement = Arrangement.spacedBy(16.dp)
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 visibleStyles.forEachIndexed { index, style ->
                                     item(key = style.id, contentType = "style_card") {
@@ -132,7 +132,8 @@ fun StylesScreen(
                                         ) {
                                             StyleItemCard(
                                                 style = style,
-                                                onClick = { onStyleClick(style) }
+                                                onClick = { onStyleClick(style) },
+                                                patternIndex = index
                                             )
                                         }
                                     }

@@ -35,11 +35,17 @@ fun CustomPageIndicator(pageCount: Int, currentPage: Int) {
                 targetValue = if (index <= currentPage) com.urdufonts.app.ui.theme.DarkGreen else com.urdufonts.app.ui.theme.LineColor,
                 label = "dash"
             )
+            // The active pill grows and the old one shrinks, in place
+            val width by androidx.compose.animation.core.animateDpAsState(
+                targetValue = if (index == currentPage) 22.dp else 12.dp,
+                animationSpec = androidx.compose.animation.core.tween(350),
+                label = "dashWidth"
+            )
             Box(
                 modifier = Modifier
                     .padding(end = 4.dp)
                     .height(3.dp)
-                    .width(if (index == currentPage) 22.dp else 12.dp)
+                    .width(width)
                     .clip(RoundedCornerShape(2.dp))
                     .background(color)
             )

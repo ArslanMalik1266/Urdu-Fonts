@@ -180,7 +180,7 @@ public val Res.drawable.ic_diamond: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(1_091_560_102)
+@delegate:ResourceContentHash(-2_117_084_202)
 public val Res.drawable.ic_download: DrawableResource by lazy {
       DrawableResource("drawable:ic_download", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_download.xml", -1, -1),
@@ -614,7 +614,7 @@ public val Res.drawable.onboarding_screen_one_text: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(-954_758_608)
+@delegate:ResourceContentHash(937_154_179)
 public val Res.drawable.onboarding_screen_three: DrawableResource by lazy {
       DrawableResource("drawable:onboarding_screen_three", setOf(
         ResourceItem(setOf(), "${MD}drawable/onboarding_screen_three.png", -1, -1),
