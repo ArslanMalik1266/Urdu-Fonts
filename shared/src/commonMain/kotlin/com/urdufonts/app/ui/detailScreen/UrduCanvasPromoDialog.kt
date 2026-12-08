@@ -135,7 +135,7 @@ fun UrduCanvasPromoDialog(
 
                     Spacer(modifier = Modifier.height(Dimens.space16))
 
-                    // Action Buttons: Outlined "Open App" (weight 1f) and Compact Filled "Skip"
+                    // Action Buttons: Filled "Open App" (weight 1f) and outlined "Skip"
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(Dimens.space12),
@@ -148,15 +148,12 @@ fun UrduCanvasPromoDialog(
                                 .height(44.dp)
                                 .addPressEffect { onOpenApp() }
                                 .clip(RoundedCornerShape(Dimens.cornerPill))
-                                .border(
-                                    BorderStroke(1.dp, AppColor),
-                                    RoundedCornerShape(Dimens.cornerPill)
-                                ),
+                                .background(com.urdufonts.app.ui.theme.DarkGreen),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 text = stringResource(Res.string.promo_open_app),
-                                color = AppColor,
+                                color = Color.White,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = NunitoFontFamily
@@ -169,13 +166,16 @@ fun UrduCanvasPromoDialog(
                                 .height(44.dp)
                                 .addPressEffect { onDismiss() }
                                 .clip(RoundedCornerShape(Dimens.cornerPill))
-                                .background(AppColor)
+                                .border(
+                                    BorderStroke(1.dp, com.urdufonts.app.ui.theme.LineColor),
+                                    RoundedCornerShape(Dimens.cornerPill)
+                                )
                                 .padding(horizontal = Dimens.space24),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 text = stringResource(Res.string.action_skip),
-                                color = Color.White,
+                                color = com.urdufonts.app.ui.theme.GreyColor,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = NunitoFontFamily

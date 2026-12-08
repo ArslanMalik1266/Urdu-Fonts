@@ -1,13 +1,13 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /Users/ghaz-webscare/Desktop/arslan/urdufonts/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest4916902266323081809.xml:2:13-83
-INJECTED from /Users/ghaz-webscare/Desktop/arslan/urdufonts/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest4916902266323081809.xml:2:13-83
+ADDED from D:\UrduFonts\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest4676203051192005893.xml:2:13-83
+INJECTED from D:\UrduFonts\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest4676203051192005893.xml:2:13-83
 	package
-		INJECTED from /Users/ghaz-webscare/Desktop/arslan/urdufonts/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest4916902266323081809.xml
+		INJECTED from D:\UrduFonts\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest4676203051192005893.xml
 	xmlns:android
-		ADDED from /Users/ghaz-webscare/Desktop/arslan/urdufonts/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest4916902266323081809.xml:2:23-81
+		ADDED from D:\UrduFonts\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest4676203051192005893.xml:2:23-81
 uses-sdk
-INJECTED from /Users/ghaz-webscare/Desktop/arslan/urdufonts/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest4916902266323081809.xml reason: use-sdk injection requested
-INJECTED from /Users/ghaz-webscare/Desktop/arslan/urdufonts/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest4916902266323081809.xml
+INJECTED from D:\UrduFonts\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest4676203051192005893.xml reason: use-sdk injection requested
+INJECTED from D:\UrduFonts\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest4676203051192005893.xml
 	android:minSdkVersion
-		INJECTED from /Users/ghaz-webscare/Desktop/arslan/urdufonts/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest4916902266323081809.xml
+		INJECTED from D:\UrduFonts\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest4676203051192005893.xml

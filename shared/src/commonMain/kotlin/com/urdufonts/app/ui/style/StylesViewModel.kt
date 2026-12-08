@@ -34,7 +34,7 @@ class StylesViewModel(
             getStylesUseCase()
                 .onSuccess { allStyles ->
                     // Only tiles that lead to at least one free font (premium-only ones would open empty)
-                    val styles = keepWithFreeFonts(allStyles) { it.slug }
+                    val styles = keepWithFreeFonts(allStyles) { it.slug }.sortedBy { it.title.lowercase() }
                     // Preload the first screenful (8) of visible style thumbnail SVGs atomically
                     val initialUrls = styles.take(8).mapNotNull { it.thumbnailUrl }
                     if (initialUrls.isNotEmpty()) {

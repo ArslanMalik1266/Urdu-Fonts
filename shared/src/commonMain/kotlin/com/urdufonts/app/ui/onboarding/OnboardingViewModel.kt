@@ -14,20 +14,20 @@ class OnboardingViewModel(
         OnboardingPage(
             Res.drawable.onboarding_one_image,
             "All Your Urdu Fonts",
-            "Browse, preview, download & use your favourite Urdu fonts on your mobile",
+            "Browse, preview, download and use your favourite Urdu fonts on your phone.",
             dotsImageRes = Res.drawable.dots_image
         ),
         OnboardingPage(
             Res.drawable.onboarding_two_screen,
             "Choose from Categories",
-            "Explore variety of Urdu fonts and instantly preview them on your mobile.",
+            "Explore a wide variety of Urdu fonts and preview them instantly on your phone.",
             dotsImageRes = Res.drawable.dots_image,
             dotCount = 4
         ),
         OnboardingPage(
             Res.drawable.onboarding_screen_three,
             "Browse Font Styles",
-            "Find your perfect font arranged by styles like bold, round, thin, condensed etc.",
+            "Find your perfect font, arranged by style: bold, round, thin, condensed and more.",
             hasFloatingAnimation = true
         )
     )

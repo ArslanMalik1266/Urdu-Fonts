@@ -1,5 +1,7 @@
 package com.urdufonts.app.ui.search.components
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,26 +39,11 @@ fun SearchTabRow(
 ) {
     val tabs = listOf(SearchTab.FONTS, SearchTab.STYLES, SearchTab.CATEGORIES)
 
-    PrimaryTabRow(
-        selectedTabIndex = selectedTabIndex,
-        containerColor = Color.White,
-        contentColor = DarkGreen,
-        divider = {
-            HorizontalDivider(
-                color = Color(0xFFF0F3F1),
-                thickness = 1.dp
-            )
-        },
-        indicator = {
-            TabRowDefaults.SecondaryIndicator(
-                modifier = Modifier.tabIndicatorOffset(selectedTabIndex),
-                height = 3.dp,
-                color = DarkGreen
-            )
-        },
+    androidx.compose.foundation.layout.Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = Dimens.space16)
+            .padding(horizontal = Dimens.space16, vertical = 4.dp),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
     ) {
         tabs.forEachIndexed { index, tab ->
             val isSelected = index == selectedTabIndex
@@ -65,23 +52,24 @@ fun SearchTabRow(
                 SearchTab.STYLES -> styleCount
                 SearchTab.CATEGORIES -> categoryCount
             }
-
-            val labelText = "${tab.label} ($count)"
-
-            Tab(
-                selected = isSelected,
-                onClick = { onTabSelected(index) },
-                text = {
-                    Text(
-                        text = labelText,
-                        fontSize = 12.sp,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        fontFamily = NunitoFontFamily,
-                        color = if (isSelected) DarkGreen else HeadingBlackColor.copy(alpha = 0.6f),
-                        maxLines = 1
-                    )
-                }
-            )
+            val shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
+            androidx.compose.foundation.layout.Box(
+                modifier = Modifier
+                    .clip(shape)
+                    .background(if (isSelected) com.urdufonts.app.ui.theme.Mint else Color.White)
+                    .border(1.dp, if (isSelected) com.urdufonts.app.ui.theme.AppColor else com.urdufonts.app.ui.theme.LineColor, shape)
+                    .clickable { onTabSelected(index) }
+                    .padding(horizontal = 14.dp, vertical = 7.dp)
+            ) {
+                Text(
+                    text = "${tab.label} ($count)",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                    fontFamily = NunitoFontFamily,
+                    color = if (isSelected) DarkGreen else HeadingBlackColor,
+                    maxLines = 1
+                )
+            }
         }
     }
 }

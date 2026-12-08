@@ -45,6 +45,7 @@ import com.urdufonts.app.ui.util.diagonalShineEffect
 fun UrduCanvasPromoCard(
     onOpenApp: () -> Unit,
     modifier: Modifier = Modifier,
+    fontName: String? = null,
     isDarkTheme: Boolean = isSystemInDarkTheme()
 ) {
     val cardBg = if (isDarkTheme) PromoCardBgDark else PromoCardBgLight
@@ -62,7 +63,6 @@ fun UrduCanvasPromoCard(
             .clip(cardShape)
             .background(cardBg)
             .border(BorderStroke(1.dp, cardBorder), cardShape)
-            .diagonalShineEffect()
             .padding(
                 start = Dimens.space12,
                 top = Dimens.space12,
@@ -91,7 +91,7 @@ fun UrduCanvasPromoCard(
 
             ) {
                 Text(
-                    text = stringResource(Res.string.promo_urdu_canvas_title),
+                    text = if (fontName != null) "Design with $fontName" else stringResource(Res.string.promo_urdu_canvas_title),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = titleColor,
@@ -99,7 +99,7 @@ fun UrduCanvasPromoCard(
                     lineHeight = 14.sp
                 )
                 Text(
-                    text = stringResource(Res.string.promo_urdu_canvas_subtitle),
+                    text = if (fontName != null) "Make posts and posters in Urdu Canvas" else stringResource(Res.string.promo_urdu_canvas_subtitle),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Normal,
                     color = subtitleColor,
@@ -113,7 +113,8 @@ fun UrduCanvasPromoCard(
                 modifier = Modifier
                     .addPressEffect { onOpenApp() }
                     .clip(buttonShape)
-                    .background(PromoCardButtonBg)
+                    .background(androidx.compose.ui.graphics.Color.White)
+                    .border(BorderStroke(1.dp, com.urdufonts.app.ui.theme.DarkGreen), buttonShape)
                     .padding(
                         start = Dimens.space12,
                         top = Dimens.space8,
@@ -128,7 +129,7 @@ fun UrduCanvasPromoCard(
                 ) {
                     Text(
                         text = stringResource(Res.string.promo_open_app),
-                        color = PromoCardButtonText,
+                        color = com.urdufonts.app.ui.theme.DarkGreen,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         fontFamily = NunitoFontFamily
@@ -136,7 +137,7 @@ fun UrduCanvasPromoCard(
                     Icon(
                         painter = painterResource(Res.drawable.ic_chevron_right),
                         contentDescription = null,
-                        tint = PromoCardButtonText,
+                        tint = com.urdufonts.app.ui.theme.DarkGreen,
                         modifier = Modifier.size(14.dp)
                     )
                 }

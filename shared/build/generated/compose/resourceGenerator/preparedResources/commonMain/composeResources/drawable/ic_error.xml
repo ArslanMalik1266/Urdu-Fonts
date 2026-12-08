@@ -1,16 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Hugeicons (MIT), converted from @hugeicons/core-free-icons -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:fillColor="#FF28303F"
-        android:pathData="M12 16A1 1 0 1 0 12 18 1 1 0 1 0 12 16z"/>
-    <path
-        android:strokeColor="#FF28303F"
+        android:pathData="M2.0 12.0A10.0 10.0 0 1 0 22.0 12.0A10.0 10.0 0 1 0 2.0 12.0Z"
+        android:strokeColor="#FF1F1F1F"
         android:strokeWidth="1.5"
         android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M12 9v5m-7.67 7h15.34c1.77 0 2.9-1.86 2.03-3.37L14.03 4.17c-0.88-1.56-3.18-1.56-4.06 0L2.3 17.63C1.44 19.14 2.56 21 4.33 21Z"/>
+        android:strokeLineJoin="round"/>
+    <path
+        android:pathData="M12 8V12"
+        android:strokeColor="#FF1F1F1F"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+    <path
+        android:pathData="M12.125 15.75H12M12.25 15.75C12.25 15.8881 12.1381 16 12 16C11.8619 16 11.75 15.8881 11.75 15.75C11.75 15.6119 11.8619 15.5 12 15.5C12.1381 15.5 12.25 15.6119 12.25 15.75Z"
+        android:strokeColor="#FF1F1F1F"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
 </vector>

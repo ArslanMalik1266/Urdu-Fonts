@@ -136,6 +136,35 @@ class ProfileViewModel(
         }
     }
 
+    fun dismissDeletionScheduled() = _uiState.update { it.copy(deletionScheduledUntil = null) }
+
+    fun loadDeletionReasons() {
+        viewModelScope.launch {
+            authRepository.accountDeletionReasons().onSuccess { reasons ->
+                _uiState.update { it.copy(deletionReasons = reasons, deletionError = null) }
+            }
+        }
+    }
+
+    /** Sends the deletion request; on success this phone is signed out and [onDeleted] gets the backend's message. */
+    fun deleteAccount(reasonKey: String?, feedback: String?, onDeleted: (String) -> Unit) {
+        if (_uiState.value.isDeletingAccount) return
+        _uiState.update { it.copy(isDeletingAccount = true, deletionError = null) }
+        viewModelScope.launch {
+            authRepository.deleteAccount(reasonKey, feedback)
+                .onSuccess { message ->
+                    _uiState.update { it.copy(isDeletingAccount = false, deletionScheduledUntil = message) }
+                    entitlementRepository.refreshEntitlements(com.urdufonts.app.ui.platform.anonymousDeviceId(), force = true)
+                    onDeleted(message)
+                }
+                .onFailure { e ->
+                    _uiState.update {
+                        it.copy(isDeletingAccount = false, deletionError = e.message ?: "Could not delete the account. Please try again.")
+                    }
+                }
+        }
+    }
+
     fun toggleAuthMode() {
         _uiState.update {
             it.copy(

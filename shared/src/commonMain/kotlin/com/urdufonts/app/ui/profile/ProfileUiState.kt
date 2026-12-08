@@ -5,8 +5,8 @@ data class ProfileUiState(
     val isSignUpMode: Boolean = false,
     val isOtpMode: Boolean = false,
     val registrationEmail: String = "",
-    val userName: String = "Arslan Malik",
-    val email: String = "arslanmalik1262@gmail.com",
+    val userName: String = "",
+    val email: String = "",
     val profileImageUrl: String? = null,
     val isLoading: Boolean = false,
     val isGoogleLoading: Boolean = false,
@@ -20,7 +20,13 @@ data class ProfileUiState(
     val resetStep: ResetStep? = null,
     val resetEmail: String = "",
     /** Proof from the emailed reset code, sent with the new password. */
-    val resetToken: String = ""
+    val resetToken: String = "",
+    // ── Account deletion ──
+    val deletionReasons: List<Pair<String, String>> = emptyList(),
+    val isDeletingAccount: Boolean = false,
+    val deletionError: String? = null,
+    /** Set after a successful deletion request: the purge time (ISO), or "" when the account is gone at once. */
+    val deletionScheduledUntil: String? = null
 )
 
 enum class ResetStep { EMAIL, CODE, NEW_PASSWORD }

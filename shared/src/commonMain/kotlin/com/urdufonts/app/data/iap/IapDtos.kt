@@ -200,3 +200,54 @@ data class PurchaseIdentityDto(
     /** A UUID for StoreKit's appAccountToken, tying an App Store purchase to this member. */
     @SerialName("app_account_token") val appAccountToken: String? = null
 )
+
+
+// ── Account deletion (DELETE me/account, GET app/reasons) ───────────────────
+
+@Serializable
+data class AccountDeletionRequest(
+    @SerialName("confirmation") val confirmation: String = "DELETE",
+    /** "recoverable": the backend keeps the account for its grace period (working days) before erasing it */
+    @SerialName("deletion_mode") val deletionMode: String = "recoverable",
+    @SerialName("reason_category") val reasonCategory: String? = null,
+    @SerialName("reason") val reason: String? = null,
+    @SerialName("feedback") val feedback: String? = null
+)
+
+@Serializable
+data class AccountDeletionResultDto(
+    @SerialName("status") val status: String? = null,
+    @SerialName("profile_data_deleted") val profileDataDeleted: Boolean = false,
+    @SerialName("recovery_available") val recoveryAvailable: Boolean? = null,
+    @SerialName("grace_days") val graceDays: Int? = null,
+    @SerialName("days_type") val daysType: String? = null,
+    @SerialName("recoverable_until") val recoverableUntil: String? = null,
+    @SerialName("subscription_management_urls") val subscriptionManagementUrls: List<String> = emptyList(),
+    @SerialName("message") val message: String? = null
+)
+
+@Serializable
+data class DeletionStatusDto(
+    @SerialName("has_pending_deletion") val hasPendingDeletion: Boolean = false,
+    @SerialName("status") val status: String? = null,
+    @SerialName("scheduled_purge_at") val scheduledPurgeAt: String? = null,
+    @SerialName("working_days_remaining") val workingDaysRemaining: Int? = null,
+    @SerialName("calendar_days_remaining") val calendarDaysRemaining: Int? = null,
+    @SerialName("can_revoke") val canRevoke: Boolean? = null
+)
+
+@Serializable
+data class RevokeDeletionRequest(
+    @SerialName("revocation_reason") val revocationReason: String? = null
+)
+
+@Serializable
+data class ReasonOptionDto(
+    @SerialName("key") val key: String,
+    @SerialName("label") val label: String
+)
+
+@Serializable
+data class ReasonOptionsDto(
+    @SerialName("account_deletion_reasons") val accountDeletionReasons: List<ReasonOptionDto> = emptyList()
+)

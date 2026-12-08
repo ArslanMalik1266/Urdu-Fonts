@@ -22,6 +22,16 @@ interface AuthRepository {
     fun getSession(): Flow<UserSession?>
     suspend fun saveSession(session: UserSession)
     suspend fun logout(): Result<Unit>
+
+    /** Reasons the backend offers for deleting an account, as (key, label). */
+    suspend fun accountDeletionReasons(): Result<List<Pair<String, String>>> = Result.success(emptyList())
+
+    /**
+     * Asks the backend to delete the signed-in account (recoverable: kept for the grace period first), then
+     * signs this phone out. Returns when the account will be erased (ISO time), or "" when it is gone at once.
+     */
+    suspend fun deleteAccount(reasonKey: String?, feedback: String?): Result<String> =
+        Result.failure(UnsupportedOperationException("Account deletion is not available"))
     suspend fun checkUserExists(email: String): Result<Boolean>
 
     /** Verifies the code from the sign-up email and signs the new account in. */

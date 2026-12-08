@@ -338,28 +338,24 @@ fun SplashScreen(
         label = "title_offset"
     )
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        // Background Image
-        Image(
-            painter = painterResource(Res.drawable.urdu_fonts_splash_screen_bg),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop
-        )
-
-        // 1. PERFECT DEAD-CENTER BRANDING BLOCK (Logo Card + UrduFonts.com + Subtitle)
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    listOf(com.urdufonts.app.ui.theme.HeaderWash, com.urdufonts.app.ui.theme.CreamWash)
+                )
+            )
+    ) {
         Column(
             modifier = Modifier
                 .align(Alignment.Center)
-                .statusBarsPadding()
                 .padding(horizontal = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // White Rounded Card with Shadow containing Urdu Splash Icon
             Box(
                 modifier = Modifier
-                    .size(108.dp)
+                    .size(96.dp)
                     .graphicsLayer {
                         translationY = logoOffsetY.toPx()
                         scaleX = logoScale
@@ -371,24 +367,21 @@ fun SplashScreen(
                         offsetX = 0.dp,
                         offsetY = 4.dp,
                         blur = 16.dp,
-                        shape = RoundedCornerShape(26.dp)
+                        shape = RoundedCornerShape(24.dp)
                     )
-                    .clip(RoundedCornerShape(26.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .background(Color.White),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
                     painter = painterResource(Res.drawable.urdu_icon_splash),
                     contentDescription = "Urdu Fonts Logo",
-                    modifier = Modifier
-                        .size(85.dp)
-                        .padding(4.dp)
+                    modifier = Modifier.size(72.dp).padding(4.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(28.dp))
 
-            // Main Brand Title & Subtitle with Animated Entrance
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.graphicsLayer {
@@ -396,106 +389,55 @@ fun SplashScreen(
                     alpha = titleAlpha
                 }
             ) {
-                Text(
-                    text = "UrduFonts.com",
-                    fontSize = 40.sp,
-                    fontWeight = FontWeight.Black,
-                    fontFamily = NunitoFontFamily,
-                    color = Color(0xFF185C37)
+                Image(
+                    painter = painterResource(Res.drawable.home_logo),
+                    contentDescription = "Urdu Fonts",
+                    modifier = Modifier.height(48.dp)
                 )
-
-                Spacer(modifier = Modifier.height(2.dp))
-
+                Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = "Urdu Font Library",
-                    fontSize = 18.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     fontFamily = NunitoFontFamily,
-                    color = Color(0xFF729B8D)
+                    color = com.urdufonts.app.ui.theme.GreyColor
                 )
             }
+        }
 
-            Spacer(modifier = Modifier.height(56.dp))
-
-            // 2. LOWER 4 FEATURE BADGES ROW (Floating above bottom green curve arc)
-            Row(
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 48.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            val progress by animateFloatAsState(
+                targetValue = if (isBrandingVisible) 1f else 0f,
+                animationSpec = tween(durationMillis = 1800),
+                label = "splash_progress"
+            )
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
-                    .padding(bottom = 50.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
+                    .width(120.dp)
+                    .height(3.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(com.urdufonts.app.ui.theme.Mint)
             ) {
-                // 1. Browse ("Aa")
-                AnimatedFeatureBadgeWrapper(index = 0, isTriggered = isBadgesVisible) { shadowAlpha ->
-                    FeatureBadgeItem(title = "Browse", shadowAlpha = shadowAlpha) {
-                        Text(
-                            text = "Aa",
-                            fontSize = 22.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            fontFamily = NunitoFontFamily,
-                            color = Color(0xFF185C37)
-                        )
-                    }
-                }
-
-                Divider(
-                    color = Color(0xFF185C37).copy(alpha = 0.1f),
+                Box(
                     modifier = Modifier
-                        .height(58.dp)
-                        .width(1.dp)
+                        .fillMaxWidth(progress)
+                        .height(3.dp)
+                        .background(DarkGreen)
                 )
-
-                // 2. Preview (preview_icon_splash Image)
-                AnimatedFeatureBadgeWrapper(index = 1, isTriggered = isBadgesVisible) { shadowAlpha ->
-                    FeatureBadgeItem(title = "Preview", shadowAlpha = shadowAlpha) {
-                        Icon(
-                            painter = painterResource(Res.drawable.preview_icon_splash),
-                            contentDescription = "Preview",
-                            tint = Color(0xFF185C37),
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
-
-                Divider(
-                    color = Color(0xFF185C37).copy(alpha = 0.1f),
-                    modifier = Modifier
-                        .height(58.dp)
-                        .width(1.dp)
-                )
-
-                // 3. Download (Cloud Download Icon)
-                AnimatedFeatureBadgeWrapper(index = 2, isTriggered = isBadgesVisible) { shadowAlpha ->
-                    FeatureBadgeItem(title = "Download", shadowAlpha = shadowAlpha) {
-                        Icon(
-                            painter = painterResource(Res.drawable.ic_cloud_download),
-                            contentDescription = "ic_cloud_download",
-                            tint = Color(0xFF185C37),
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
-
-                Divider(
-                    color = Color(0xFF185C37).copy(alpha = 0.1f),
-                    modifier = Modifier
-                        .height(58.dp)
-                        .width(1.dp)
-                )
-
-                // 4. Favorites (Outline Heart Icon)
-                AnimatedFeatureBadgeWrapper(index = 3, isTriggered = isBadgesVisible) { shadowAlpha ->
-                    FeatureBadgeItem(title = "Favorites", shadowAlpha = shadowAlpha) {
-                        Icon(
-                            painter = painterResource(Res.drawable.ic_favorite),
-                            contentDescription = "ic_favorite",
-                            tint = Color(0xFF185C37),
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
             }
+            Spacer(modifier = Modifier.height(20.dp))
+            Text(
+                text = "UrduFonts.com",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                fontFamily = NunitoFontFamily,
+                color = com.urdufonts.app.ui.theme.GreyColor
+            )
         }
     }
 }

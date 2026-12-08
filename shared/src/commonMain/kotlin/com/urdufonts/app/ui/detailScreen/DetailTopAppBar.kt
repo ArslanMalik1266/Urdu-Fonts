@@ -39,7 +39,7 @@ fun DetailTopAppBar(
             )
         },
         navigationIcon = {
-            Box(modifier = Modifier.padding(end = 8.dp)) {
+            Box(modifier = Modifier.padding(start = 8.dp, end = 8.dp)) {
                 TopBarButton(
                     iconRes = Res.drawable.ic_back,
                     onClick = { onBackClick() },
@@ -48,17 +48,18 @@ fun DetailTopAppBar(
             }
         },
         actions = {
-//            Box(modifier = Modifier.padding(end = 8.dp)) {
-//                TopBarButton(
-//                    iconRes = Res.drawable.ic_share,
-//                    onClick = { onShareClick() },
-//                    contentDescription = "ic_share"
-//                )
-//            }
+            Box(modifier = Modifier.padding(end = 8.dp)) {
+                TopBarButton(
+                    iconRes = Res.drawable.ic_share,
+                    onClick = { onShareClick() },
+                    contentDescription = "Share"
+                )
+            }
         },
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = Color.White
+            containerColor = com.urdufonts.app.ui.theme.HeaderWash
         ),
-        modifier = modifier
+        // Same side padding as the Home and simple bars
+        modifier = modifier.padding(horizontal = 4.dp)
     )
 }

@@ -73,26 +73,19 @@ import androidx.compose.ui.draw.scale
 import org.jetbrains.compose.resources.stringResource
 
 private val BackgroundColor = Color.White
-private val SettingsCardShape = RoundedCornerShape(14.dp)
+private val SettingsCardShape = RoundedCornerShape(16.dp)
 
 private fun Modifier.settingsCardStyle(): Modifier = this
-    .figmaDropShadow(
-        color = Color.Black.copy(alpha = 0.05f),
-        offsetX = 0.dp,
-        offsetY = 4.dp,
-        blur = 16.dp,
-        shape = SettingsCardShape
-    )
     .clip(SettingsCardShape)
     .background(Color.White)
-    .border(BorderStroke(0.5.dp, CardBorderColor), SettingsCardShape)
-private val GreenAccent = Color(0xFF18A34B)
-private val DarkGreenAccent = Color(0xFF0F7A36)
-private val SoftGreenIconBg = Color(0xFFE9F6EE)
-private val IconTintGreen = Color(0xFF158A45)
-private val CardBorderColor = Color(0xFFE7EAE7)
-private val SectionTitleColor = Color(0xFF9AA19B)
-private val DividerColor = Color(0xFFEEF1EE)
+    .border(BorderStroke(1.dp, CardBorderColor), SettingsCardShape)
+private val GreenAccent = Color(0xFF18A73E)
+private val DarkGreenAccent = Color(0xFF006D2C)
+private val SoftGreenIconBg = Color(0xFFEAF6EE)
+private val IconTintGreen = Color(0xFF006D2C)
+private val CardBorderColor = Color(0xFFEDEDED)
+private val SectionTitleColor = Color(0xFF6B6B6B)
+private val DividerColor = Color(0xFFEDEDED)
 private val ChevronColor = Color(0xFFB4BAB5)
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -153,7 +146,7 @@ fun SettingsScreen(
         topBar = {
             SimpleTopAppBar(
                 title = "Settings",
-                onBackClick = onBackClick,
+                onBackClick = null,
                 onSubscriptionClick = onNavigateToSubscription,
                 showSubscriptionIcon = true,
                 containerColor = BackgroundColor
@@ -186,24 +179,8 @@ fun SettingsScreen(
                     onManageSubscription = onNavigateToSubscription
                 )
 
-                // ── 2. FONTS Section ─────────────────────────────────────────
-                SettingsSection(title = "FONTS") {
-                    SettingsRow(
-                        iconRes = Res.drawable.ic_font_family,
-                        label = "Fonts",
-                        showDivider = true,
-                        onClick = onNavigateToHome
-                    )
-                    SettingsRow(
-                        iconRes = Res.drawable.ic_downloaded,
-                        label = "My Premium Fonts",
-                        showDivider = false,
-                        onClick = { onOpenWebPage("https://urdufonts.com") }
-                    )
-                }
-
                 // ── 3. ACCOUNT Section ───────────────────────────────────────
-                SettingsSection(title = "ACCOUNT") {
+                SettingsSection(title = "Account") {
                     SettingsRow(
                         iconRes = Res.drawable.ic_drawer_profile,
                         label = "Profile",
@@ -214,7 +191,7 @@ fun SettingsScreen(
                         iconRes = Res.drawable.ic_sp_bell,
                         label = stringResource(Res.string.settings_notifications),
                         checked = notificationsOn,
-                        showDivider = true,
+                        showDivider = false,
                         onCheckedChange = {
                             if (notificationsOn) {
                                 notificationsViewModel.onNotifications(false)
@@ -225,19 +202,10 @@ fun SettingsScreen(
                             }
                         }
                     )
-                    SettingsRow(
-                        iconRes = Res.drawable.ic_clear_cache,
-                        label = "Clear Cache",
-                        trailingText = cacheSizeText,
-                        showDivider = false,
-                        onClick = {
-                            showClearCacheDialog = true
-                        }
-                    )
                 }
 
                 // ── 4. SUPPORT & INFO Section ────────────────────────────────
-                SettingsSection(title = "SUPPORT & INFO") {
+                SettingsSection(title = "Support & info") {
                     SettingsRow(
                         iconRes = Res.drawable.ic_drawer_support,
                         label = stringResource(Res.string.support_title),
@@ -279,7 +247,7 @@ fun SettingsScreen(
                     else -> emptyList()
                 }
 
-                if (appsList.isNotEmpty()) SettingsSection(title = "MORE APPS") {
+                if (appsList.isNotEmpty()) SettingsSection(title = "More apps") {
                     appsList.forEachIndexed { index, app ->
                         MoreAppApiRow(
                             app = app,
@@ -333,7 +301,7 @@ fun SettingsScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(96.dp))
             }
         }
     }
@@ -367,7 +335,7 @@ private fun SettingsUserCard(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(CircleShape)
-                        .background(if (isLoggedIn || activePlanType != null) Color(0xFFE7F5EC) else Color(0xFFF0F2EF)),
+                        .background(if (isLoggedIn || activePlanType != null) Color(0xFF006D2C) else Color(0xFFF0F2EF)),
                     contentAlignment = Alignment.Center
                 ) {
                     if (isLoggedIn && !profileImageUrl.isNullOrBlank()) {
@@ -382,13 +350,13 @@ private fun SettingsUserCard(
                             text = (userName?.take(1) ?: "U").uppercase(),
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
-                            color = DarkGreenAccent
+                            color = Color.White
                         )
                     } else {
                         Image(
                             painter = painterResource(Res.drawable.ic_drawer_profile),
                             contentDescription = null,
-                            colorFilter = ColorFilter.tint(Color(0xFF9AA19B)),
+                            colorFilter = ColorFilter.tint(Color(0xFF6B6B6B)),
                             modifier = Modifier.size(24.dp)
                         )
                     }
@@ -407,14 +375,36 @@ private fun SettingsUserCard(
                     }
                 }
 
-                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(
-                        text = if (isLoggedIn && !userName.isNullOrBlank()) userName else "Join Urdu Fonts",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = HeadingBlackColor,
-                        fontFamily = NunitoFontFamily
-                    )
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = if (isLoggedIn && !userName.isNullOrBlank()) userName else "Join Urdu Fonts",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = HeadingBlackColor,
+                            fontFamily = NunitoFontFamily,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                        if (activePlanType != null) {
+                            Spacer(modifier = Modifier.padding(start = 8.dp))
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(Color(0xFFF5C84C))
+                                    .padding(horizontal = 8.dp, vertical = 2.dp)
+                            ) {
+                                Text(
+                                    text = activePlanType.displayName,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = HeadingBlackColor,
+                                    fontFamily = NunitoFontFamily
+                                )
+                            }
+                        }
+                    }
                     Text(
                         text = planSubtitleText,
                         fontSize = 12.sp,
@@ -455,7 +445,7 @@ private fun SettingsUserCard(
                         .fillMaxWidth()
                         .addPressEffect { onLoginClick() }
                         .clip(CircleShape)
-                        .background(GreenAccent)
+                        .background(DarkGreenAccent)
                         .padding(vertical = 10.dp)
                 ) {
                     Text(
@@ -497,9 +487,8 @@ private fun SettingsSection(
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = title,
-            fontSize = 11.5.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.08.sp,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
             color = SectionTitleColor,
             fontFamily = NunitoFontFamily,
             modifier = Modifier.padding(start = 4.dp)
@@ -704,13 +693,10 @@ private fun MoreAppApiRow(
                 modifier = Modifier.weight(1f)
             )
 
-            Image(
-                painter = painterResource(Res.drawable.ic_back),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(ChevronColor),
-                modifier = Modifier
-                    .size(13.dp)
-                    .graphicsLayer(rotationZ = 180f)
+            Text(
+                text = "↗",
+                fontSize = 16.sp,
+                color = Color(0xFF6B6B6B)
             )
         }
 

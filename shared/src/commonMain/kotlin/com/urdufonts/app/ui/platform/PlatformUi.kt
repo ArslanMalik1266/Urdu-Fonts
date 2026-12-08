@@ -36,6 +36,7 @@ expect class ExternalNavigator {
     fun openPlayStoreForRating()
     fun openOrInstallApp(packageName: String = "com.webscare.urducanvas")
     fun openPlayStoreForPackage(packageName: String)
+    fun shareText(text: String)
 }
 
 /** The platform context for APIs that need one (Google sign-in). Android: LocalContext; iOS: a stand-in. */

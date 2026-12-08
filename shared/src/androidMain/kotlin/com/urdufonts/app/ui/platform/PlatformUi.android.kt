@@ -61,6 +61,19 @@ actual val supportsBackgroundBlur: Boolean = Build.VERSION.SDK_INT >= Build.VERS
 
 actual class ExternalNavigator(private val context: Context) {
 
+    actual fun shareText(text: String) {
+        suppressNextReturnAppOpen()
+        try {
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, text)
+            }
+            context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (e: Exception) {
+            showToast("No app available to share")
+        }
+    }
+
     actual fun openEmailSupport(email: String) {
         suppressNextReturnAppOpen()
         try {

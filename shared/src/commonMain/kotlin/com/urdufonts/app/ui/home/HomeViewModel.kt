@@ -122,7 +122,7 @@ class HomeViewModel(
         _uiState.update { current ->
             current.copy(
                 searchQuery = query,
-                fonts = applyFilters(current.allFonts, query, current.selectedCategories, current.selectedStyles)
+                fonts = applyFilters(current.allFonts, query, current.selectedCategories, current.selectedStyles, current.appliedSort, current.appliedWeight)
             )
         }
     }
@@ -131,7 +131,7 @@ class HomeViewModel(
         _uiState.update { current ->
             current.copy(
                 searchQuery = "",
-                fonts = applyFilters(current.allFonts, "", current.selectedCategories, current.selectedStyles)
+                fonts = applyFilters(current.allFonts, "", current.selectedCategories, current.selectedStyles, current.appliedSort, current.appliedWeight)
             )
         }
     }
@@ -185,6 +185,25 @@ class HomeViewModel(
     }
 
 
+    fun selectSort(sort: FontSort) {
+        _uiState.update { it.copy(selectedSort = sort) }
+    }
+
+    fun selectWeight(weight: Int?) {
+        _uiState.update { it.copy(selectedWeight = weight) }
+    }
+
+    fun selectQuickCategory(slug: String?) {
+        _uiState.update { current ->
+            val set = if (slug == null) emptySet() else setOf(slug)
+            current.copy(
+                selectedCategories = set,
+                appliedCategories = set,
+                fonts = applyFilters(current.allFonts, current.searchQuery, set, current.appliedStyles, current.appliedSort, current.appliedWeight)
+            )
+        }
+    }
+
     fun clearAllFilters() {
         _uiState.update { current ->
             current.copy(
@@ -192,6 +211,10 @@ class HomeViewModel(
                 selectedStyles = emptySet(),
                 appliedCategories = emptySet(),
                 appliedStyles = emptySet(),
+                selectedSort = FontSort.POPULAR,
+                appliedSort = FontSort.POPULAR,
+                selectedWeight = null,
+                appliedWeight = null,
                 expandedFilterSection = FilterSection.NONE,
                 isCategoriesGridExpanded = false, // Collapse categories grid
                 isStylesGridExpanded = false,     // Collapse styles grid
@@ -208,11 +231,15 @@ class HomeViewModel(
                 // ✅ Applied mein save karo — yahan se hasActiveFilters true hoga
                 appliedCategories = current.selectedCategories,
                 appliedStyles = current.selectedStyles,
+                appliedSort = current.selectedSort,
+                appliedWeight = current.selectedWeight,
                 fonts = applyFilters(
                     current.allFonts,
                     current.searchQuery,
                     current.selectedCategories,
-                    current.selectedStyles
+                    current.selectedStyles,
+                    current.selectedSort,
+                    current.selectedWeight
                 )
             )
         }
@@ -229,15 +256,24 @@ class HomeViewModel(
         query: String,
         categories: Set<String>,
         styles: Set<String>,
+        sort: FontSort = FontSort.POPULAR,
+        weight: Int? = null,
     ): List<FontItem> {
-        return source.filter { font ->
+        val filtered = source.filter { font ->
             val matchesQuery = query.isBlank() ||
                     font.name.contains(query, ignoreCase = true)
             val matchesCategory = categories.isEmpty() ||
                     font.categories.orEmpty().any { it.slug in categories }
             val matchesStyle = styles.isEmpty() ||
                     font.styles.orEmpty().any { it.slug in styles }
-            matchesQuery && matchesCategory && matchesStyle
+            val count = font.weightCount.trim().toIntOrNull() ?: 1
+            val matchesWeight = weight == null || (if (weight >= 5) count >= 5 else count == weight)
+            matchesQuery && matchesCategory && matchesStyle && matchesWeight
+        }
+        return when (sort) {
+            FontSort.POPULAR -> filtered
+            FontSort.NEWEST -> filtered.sortedByDescending { it.id }
+            FontSort.A_TO_Z -> filtered.sortedBy { it.name.lowercase() }
         }
     }
     private fun Set<String>.toggle(id: String): Set<String> =

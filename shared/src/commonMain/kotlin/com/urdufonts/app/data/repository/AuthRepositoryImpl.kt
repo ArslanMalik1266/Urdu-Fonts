@@ -2,6 +2,7 @@ package com.urdufonts.app.data.repository
 
 import com.urdufonts.app.platform.PlatformContext
 import com.urdufonts.app.platform.AppLog as Log
+import com.urdufonts.app.data.iap.AccountDeletionRequest
 import com.urdufonts.app.data.iap.AuthSessionDto
 import com.urdufonts.app.data.iap.IAP_SESSION_ROLE
 import com.urdufonts.app.data.iap.IapApi
@@ -150,6 +151,29 @@ class AuthRepositoryImpl(
         Result.success(Unit)
     }
 
+    override suspend fun accountDeletionReasons(): Result<List<Pair<String, String>>> = caller.result {
+        val token = memberToken() ?: return@result emptyList()
+        api.reasons("Bearer $token").accountDeletionReasons.map { it.key to it.label }
+    }.mapError()
+
+    override suspend fun deleteAccount(reasonKey: String?, feedback: String?): Result<String> {
+        val token = memberToken() ?: return Result.failure(PremiumException(PremiumProblem.SIGN_IN_REJECTED))
+        val result = caller.result {
+            api.deleteAccount(
+                "Bearer $token",
+                AccountDeletionRequest(reasonCategory = reasonKey, feedback = feedback?.takeIf { it.isNotBlank() })
+            )
+        }.mapError()
+        return result.map { dto ->
+            // The account is on its way out: drop the login and account data from this phone, like a sign-out
+            logout()
+            dto.recoverableUntil.orEmpty()
+        }
+    }
+
+    private suspend fun memberToken(): String? =
+        userPreferences.userSession.firstOrNull()?.takeIf { it.role == IAP_SESSION_ROLE }?.token?.takeIf { it.isNotBlank() }
+
     // Accounts are checked by the backend on every call now: an unknown session simply stops working
     override suspend fun checkUserExists(email: String): Result<Boolean> = Result.success(true)
 
@@ -167,7 +191,18 @@ class AuthRepositoryImpl(
         userPreferences.saveUserSession(session)
         // Notifications now go to this member on this phone
         background.launch { push.register(force = true) }
+        // Signing back in during the grace period keeps the account: cancel any scheduled deletion
+        background.launch { cancelScheduledDeletion("Bearer ${session.token}") }
         return session
+    }
+
+    private suspend fun cancelScheduledDeletion(auth: String) {
+        runCatching {
+            val status = api.deletionStatus(auth)
+            if (status.hasPendingDeletion && status.canRevoke != false) {
+                api.revokeDeletion(auth, com.urdufonts.app.data.iap.RevokeDeletionRequest("Signed in again"))
+            }
+        }.onFailure { Log.e(TAG, "Could not cancel the scheduled account deletion", it) }
     }
 
     private fun AuthSessionDto.toSession(fallbackName: String): UserSession {

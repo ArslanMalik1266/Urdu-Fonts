@@ -88,10 +88,10 @@ fun SearchScreen(
         containerColor = Color.White,
         topBar = {
             SimpleTopAppBar(
-                title = "Search Result",
-                onBackClick = onBackClick,
-                onSubscriptionClick = onSubscriptionClick,
-                showSubscriptionIcon = true,
+                title = "Search",
+                onBackClick = null,
+                onCloseClick = onBackClick,
+                showSubscriptionIcon = false,
                 containerColor = Color.White
             )
         }

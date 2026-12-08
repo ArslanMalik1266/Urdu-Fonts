@@ -42,15 +42,16 @@ fun FontItemCard(
             .fillMaxWidth()
             .addPressEffect { onFontClick() },
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White)
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        border = androidx.compose.foundation.BorderStroke(1.dp, com.urdufonts.app.ui.theme.LineColor)
     ) {
         Column(
             modifier = Modifier
                 .padding(
                     top = 12.dp,
-                    bottom = 24.dp,
-                    start = 8.dp,
-                    end = 8.dp
+                    bottom = 12.dp,
+                    start = 12.dp,
+                    end = 12.dp
                 )
         ) {
             FontItemHeader(fontItem = fontItem)
@@ -75,7 +76,7 @@ private fun FontItemHeader(fontItem: FontItem) {
         ) {
             Text(
                 text = fontItem.name,
-                fontSize = 16.sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = HeadingBlackColor,
                 modifier = Modifier.weight(1f, fill = false),

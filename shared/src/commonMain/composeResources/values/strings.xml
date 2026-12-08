@@ -12,7 +12,7 @@
     
     <!-- Subscription Bottom Sheet -->
     <string name="subscription_title">Go Premium</string>
-    <string name="subscription_subtitle">Unlock all premium features and\nenhance your font experience</string>
+    <string name="subscription_subtitle">Unlock every premium feature and get more\nfrom your fonts.</string>
     <string name="subscription_no_plans_title">No Subscriptions Available</string>
     <string name="subscription_no_plans_desc">There are currently no active subscription plans available. Please check back later or retry.</string>
     <string name="subscription_premium_features">Premium Features</string>

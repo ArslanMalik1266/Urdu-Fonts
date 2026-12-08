@@ -1,5 +1,7 @@
 package com.urdufonts.app.ui.profile
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import org.jetbrains.compose.resources.DrawableResource
 import com.urdufonts.app.resources.*
 import androidx.compose.animation.AnimatedContent
@@ -163,7 +165,7 @@ internal fun ProfileScreenInternal(
         containerColor = Color.White,
         topBar = {
             com.urdufonts.app.ui.components.SimpleTopAppBar(
-                title = if (uiState.isLoggedIn) "Profile" else "Account",
+                title = "Profile",
                 onBackClick = onBackClick,
                 containerColor = Color.White
             )
@@ -184,6 +186,7 @@ internal fun ProfileScreenInternal(
                     .align(Alignment.BottomCenter)
             )
 
+            DeletionScheduledDialog()
             Column(
                 modifier = Modifier.fillMaxSize()
             ) {
@@ -247,9 +250,9 @@ private fun LoggedInContent(
             // Avatar
             Box(
                 modifier = Modifier
-                    .size(80.dp)
+                    .size(88.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFE7F5EC)),
+                    .background(com.urdufonts.app.ui.theme.DarkGreen),
                 contentAlignment = Alignment.Center
             ) {
                 if (!uiState.profileImageUrl.isNullOrBlank()) {
@@ -262,9 +265,9 @@ private fun LoggedInContent(
                 } else if (uiState.userName.isNotBlank()) {
                     Text(
                         text = uiState.userName.take(1).uppercase(),
-                        fontSize = 32.sp,
+                        fontSize = 36.sp,
                         fontWeight = FontWeight.Bold,
-                        color = AppColor,
+                        color = Color.White,
                         fontFamily = NunitoFontFamily
                     )
                 } else {
@@ -282,38 +285,59 @@ private fun LoggedInContent(
 
         Spacer(modifier = Modifier.height(12.dp))
 
+        val entitlementRepository: com.urdufonts.app.domain.repo.EntitlementRepository = org.koin.compose.koinInject()
+        val entitlements by entitlementRepository.entitlementsFlow.collectAsStateWithLifecycle(initialValue = com.urdufonts.app.domain.models.UserEntitlements())
+        val planName = entitlements.activeSubscriptionType?.displayName
+
         Text(
             text = uiState.userName,
-            fontSize = 16.sp,
+            fontSize = 20.sp,
             fontFamily = NunitoFontFamily,
             fontWeight = FontWeight.SemiBold,
-            color = GreyColor
+            color = com.urdufonts.app.ui.theme.Ink
         )
-        Spacer(modifier = Modifier.height(2.dp))
-        Text(
-            text = uiState.email,
-            fontSize = 12.sp,
-            fontFamily = NunitoFontFamily,
-            color = GreyColor.copy(alpha = 0.5f)
-        )
+        Spacer(modifier = Modifier.height(4.dp))
+        androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "Current plan",
+                fontSize = 13.sp,
+                fontFamily = NunitoFontFamily,
+                color = GreyColor
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(if (planName != null) com.urdufonts.app.ui.theme.YellowColor else com.urdufonts.app.ui.theme.Mint)
+                    .padding(horizontal = 8.dp, vertical = 2.dp)
+            ) {
+                Text(
+                    text = planName ?: "Free",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    fontFamily = NunitoFontFamily,
+                    color = com.urdufonts.app.ui.theme.Ink
+                )
+            }
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Email field (read-only)
-        ProfileReadOnlyField(
-            label = "Email",
-            value = uiState.email,
-            leadingIcon = Res.drawable.ic_email
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Username field (read-only)
-        ProfileReadOnlyField(
-            label = "Username",
-            value = uiState.userName,
-            leadingIcon = Res.drawable.ic_drawer_profile
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(Color.White)
+                .border(1.dp, com.urdufonts.app.ui.theme.LineColor, RoundedCornerShape(16.dp))
+        ) {
+            ProfileInfoLine(label = "Email", value = uiState.email)
+            androidx.compose.material3.HorizontalDivider(
+                thickness = 1.dp,
+                color = com.urdufonts.app.ui.theme.LineColor,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+            ProfileInfoLine(label = "Username", value = uiState.userName)
+        }
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -323,8 +347,9 @@ private fun LoggedInContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .addPressEffect() { showLogoutDialog = true }
-                .clip(RoundedCornerShape(12.dp))
-                .background(RedColor)
+                .clip(RoundedCornerShape(26.dp))
+                .background(Color.White)
+                .border(1.dp, RedColor.copy(alpha = 0.6f), RoundedCornerShape(26.dp))
                 .padding(vertical = 14.dp)
         ) {
             androidx.compose.foundation.layout.Row(
@@ -333,19 +358,22 @@ private fun LoggedInContent(
                 Icon(
                     painter = painterResource(Res.drawable.ic_logout),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = RedColor,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Logout",
-                    color = Color.White,
+                    text = "Log out",
+                    color = RedColor,
                     fontSize = 15.sp,
                     fontFamily = NunitoFontFamily,
                     fontWeight = FontWeight.SemiBold
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(20.dp))
+        DeleteAccountLink()
 
         if (showLogoutDialog) {
             LogoutConfirmationDialog(
@@ -568,7 +596,7 @@ private fun LoggedOutContent(
                             }
                         }
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (uiState.isLoading) AppColor.copy(alpha = 0.6f) else AppColor)
+                        .background(if (uiState.isLoading) com.urdufonts.app.ui.theme.DarkGreen.copy(alpha = 0.6f) else com.urdufonts.app.ui.theme.DarkGreen)
                         .padding(vertical = 14.dp)
                 ) {
                     if (uiState.isLoading) {
@@ -943,7 +971,7 @@ private fun OtpVerificationContent(
                     }
                 }
                 .clip(RoundedCornerShape(12.dp))
-                .background(if (uiState.isLoading) AppColor.copy(alpha = 0.6f) else AppColor)
+                .background(if (uiState.isLoading) com.urdufonts.app.ui.theme.DarkGreen.copy(alpha = 0.6f) else com.urdufonts.app.ui.theme.DarkGreen)
                 .padding(vertical = 14.dp)
         ) {
             if (uiState.isLoading) {
@@ -1109,7 +1137,7 @@ private fun ResetPasswordContent(
                     }
                 }
                 .clip(RoundedCornerShape(12.dp))
-                .background(if (uiState.isLoading) AppColor.copy(alpha = 0.6f) else AppColor)
+                .background(if (uiState.isLoading) com.urdufonts.app.ui.theme.DarkGreen.copy(alpha = 0.6f) else com.urdufonts.app.ui.theme.DarkGreen)
                 .padding(vertical = 14.dp)
         ) {
             if (uiState.isLoading) {
@@ -1203,12 +1231,12 @@ private fun ProfileInputField(
 
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedBorderColor = AppColor,
-        unfocusedBorderColor = Color(0xFFEEEEEE),
+        unfocusedBorderColor = com.urdufonts.app.ui.theme.LineColor,
         focusedLabelColor = AppColor,
         unfocusedLabelColor = GreyColor,
         cursorColor = AppColor,
-        focusedContainerColor = Color(0xFFF7F7F7),
-        unfocusedContainerColor = Color(0xFFF7F7F7)
+        focusedContainerColor = Color.White,
+        unfocusedContainerColor = Color.White
     )
 
     OutlinedTextField(
@@ -1396,3 +1424,191 @@ private fun LogoutConfirmationDialog(
         }
     }
 }
+
+@Composable
+private fun ProfileInfoLine(label: String, value: String) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Text(text = label, fontSize = 12.sp, fontFamily = NunitoFontFamily, color = GreyColor)
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(text = value, fontSize = 15.sp, fontFamily = NunitoFontFamily, color = com.urdufonts.app.ui.theme.Ink)
+    }
+}
+
+
+// ─── Delete account (DELETE /api/v1/me/account, recoverable mode) ────────────
+
+@Composable
+private fun DeleteAccountLink() {
+    val viewModel: ProfileViewModel = org.koin.compose.viewmodel.koinViewModel()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var showDialog by remember { mutableStateOf(false) }
+
+    Text(
+        text = "Delete my account",
+        fontSize = 14.sp,
+        fontWeight = FontWeight.Medium,
+        color = GreyColor,
+        textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+        fontFamily = NunitoFontFamily,
+        modifier = Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .clickable {
+                viewModel.loadDeletionReasons()
+                showDialog = true
+            }
+            .padding(horizontal = 8.dp, vertical = 6.dp)
+    )
+
+    if (showDialog) {
+        DeleteAccountSheet(
+            reasons = uiState.deletionReasons.ifEmpty { DefaultDeletionReasons },
+            isDeleting = uiState.isDeletingAccount,
+            error = uiState.deletionError,
+            onDismiss = { showDialog = false },
+            onDelete = { reasonKey ->
+                viewModel.deleteAccount(reasonKey, null) { showDialog = false }
+            }
+        )
+    }
+}
+
+/** Confirms a deletion request; shown from the screen root so it stays up after the sign-out. */
+@Composable
+private fun DeletionScheduledDialog() {
+    val viewModel: ProfileViewModel = org.koin.compose.viewmodel.koinViewModel()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    uiState.deletionScheduledUntil?.let { until ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { viewModel.dismissDeletionScheduled() },
+            containerColor = Color.White,
+            shape = RoundedCornerShape(20.dp),
+            title = { Text("Account deletion scheduled", fontFamily = NunitoFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = com.urdufonts.app.ui.theme.Ink) },
+            text = {
+                Text(
+                    if (until.isEmpty()) "Your account has been deleted and you have been logged out."
+                    else "Your account will be permanently deleted on ${deletionTimeText(until)}, and you have been logged out. Sign in again before then to keep your account.",
+                    fontSize = 15.sp, lineHeight = 22.sp, color = GreyColor, fontFamily = NunitoFontFamily
+                )
+            },
+            confirmButton = {
+                androidx.compose.material3.Button(
+                    onClick = { viewModel.dismissDeletionScheduled() },
+                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = com.urdufonts.app.ui.theme.DarkGreen),
+                    shape = RoundedCornerShape(28.dp),
+                    modifier = Modifier.fillMaxWidth().height(50.dp)
+                ) { Text("Done", fontWeight = FontWeight.Bold, fontFamily = NunitoFontFamily, fontSize = 16.sp) }
+            }
+        )
+    }
+}
+
+
+/** "Dec 15, 2026 • 11:44 AM" in the phone's time zone; the raw text if it can't be read. */
+private fun deletionTimeText(iso: String): String = runCatching {
+    val ms = kotlin.time.Instant.parse(iso).toEpochMilliseconds()
+    "${com.urdufonts.app.ui.support.kit.formatDay(ms)} • ${com.urdufonts.app.ui.support.clockText(ms)}"
+}.getOrDefault(iso)
+
+/** The backend's reason keys, used when the list can't be loaded. */
+private val DefaultDeletionReasons = listOf(
+    "privacy_concerns" to "Privacy or data security concerns",
+    "not_using_anymore" to "No longer using the app",
+    "too_expensive" to "Too expensive or not good value",
+    "temporary_break" to "Taking a temporary break",
+    "switching_to_another_app" to "Switching to another app or competitor",
+    "technical_problems" to "Frequent bugs, crashes, or technical issues",
+    "poor_support" to "Unhappy with customer support",
+    "other" to "Other reason"
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DeleteAccountSheet(
+    reasons: List<Pair<String, String>>,
+    isDeleting: Boolean,
+    error: String?,
+    onDismiss: () -> Unit,
+    onDelete: (String?) -> Unit
+) {
+    val ink = com.urdufonts.app.ui.theme.Ink
+    val red = Color(0xFFFF4D4D)
+    var reasonKey by remember { mutableStateOf<String?>(null) }
+    androidx.compose.material3.ModalBottomSheet(
+        onDismissRequest = { if (!isDeleting) onDismiss() },
+        sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = Color.White,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 16.dp)
+        ) {
+            Text("Delete your account?", fontFamily = NunitoFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = ink)
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                "Your account will be permanently deleted after a short grace period. To keep it, just sign in again before then.",
+                fontSize = 15.sp, lineHeight = 22.sp, color = GreyColor, fontFamily = NunitoFontFamily
+            )
+            Spacer(modifier = Modifier.height(20.dp))
+            Text("Why are you deleting your account?", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = ink, fontFamily = NunitoFontFamily)
+            Spacer(modifier = Modifier.height(8.dp))
+            reasons.forEach { (key, label) ->
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable(enabled = !isDeleting) { reasonKey = key }
+                        .padding(vertical = 8.dp)
+                ) {
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp
+                    ) {
+                        androidx.compose.material3.RadioButton(
+                            selected = reasonKey == key,
+                            onClick = null,
+                            enabled = !isDeleting,
+                            colors = androidx.compose.material3.RadioButtonDefaults.colors(selectedColor = red)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(label, fontSize = 14.sp, color = ink, fontFamily = NunitoFontFamily)
+                }
+            }
+            error?.let {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(it, fontSize = 13.sp, color = RedColor, fontFamily = NunitoFontFamily)
+            }
+            Spacer(modifier = Modifier.height(20.dp))
+            androidx.compose.material3.Button(
+                onClick = { onDelete(reasonKey) },
+                enabled = !isDeleting && reasonKey != null,
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                    containerColor = red,
+                    disabledContainerColor = red.copy(alpha = if (isDeleting) 0.6f else 0.35f),
+                    disabledContentColor = Color.White
+                ),
+                shape = RoundedCornerShape(28.dp),
+                modifier = Modifier.fillMaxWidth().height(54.dp)
+            ) {
+                if (isDeleting) {
+                    androidx.compose.material3.CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
+                } else {
+                    Text("Delete my account", fontWeight = FontWeight.Bold, fontFamily = NunitoFontFamily, fontSize = 16.sp)
+                }
+            }
+            Spacer(modifier = Modifier.height(6.dp))
+            androidx.compose.material3.TextButton(
+                onClick = onDismiss,
+                enabled = !isDeleting,
+                modifier = Modifier.fillMaxWidth().height(50.dp)
+            ) {
+                Text("Keep my account", color = GreyColor, fontWeight = FontWeight.SemiBold, fontFamily = NunitoFontFamily, fontSize = 16.sp)
+            }
+        }
+    }
+}
+

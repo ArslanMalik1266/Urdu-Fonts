@@ -56,7 +56,8 @@ fun CategoriesScreen(
             containerColor = Color.Transparent,
             topBar = {
                 SimpleTopAppBar(
-                    title = "Urdu Font Categories",
+                    title = "Categories",
+                    onSearchClick = onSearchClick,
                     onCartClick = onCartClick,
                     onSubscriptionClick = onSubscriptionClick,
                     showSubscriptionIcon = true
@@ -71,14 +72,6 @@ fun CategoriesScreen(
                         detectTapGestures(onTap = { focusManager.clearFocus() })
                     }
             ) {
-                Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp)) {
-                    CustomSearchBar(
-                        readOnly = true,
-                        placeholderText = "Search fonts, categories, styles...",
-                        onClick = onSearchClick,
-                        modifier = Modifier.padding(horizontal = 0.dp)
-                    )
-                }
 
                 when {
                     uiState.isLoading -> {

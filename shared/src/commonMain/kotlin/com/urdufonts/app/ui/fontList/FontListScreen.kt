@@ -76,6 +76,7 @@ fun FontListScreen(
         ) {
             CustomSearchBar(
                 query = uiState.searchQuery,
+                placeholderText = "Search in $title",
                 onQueryChange = viewModel::onSearchQueryChange,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
                 onDone = {
@@ -132,12 +133,6 @@ fun FontListScreen(
                                                 fontItem = fontItem,
                                                 onDownloadClick = {},
                                                 onFontClick = { onFontClick(fontItem.id.toString()) },
-                                            )
-                                        }
-                                        if (showDivider) {
-                                            HorizontalDivider(
-                                                thickness = 0.5.dp,
-                                                color = GreyColor.copy(alpha = 0.2f)
                                             )
                                         }
                                     }

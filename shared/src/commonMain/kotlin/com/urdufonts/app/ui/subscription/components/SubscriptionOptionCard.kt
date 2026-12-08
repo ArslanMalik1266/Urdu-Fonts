@@ -76,30 +76,12 @@ fun SubscriptionOptionCard(
                 .padding(horizontal = Dimens.space12, vertical = Dimens.space16),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .size(22.dp)
-                    .clip(CircleShape)
-                    .border(2.dp, if (isSelected) DarkGreen else Color(0xFFD1D5DB), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                if (isSelected) {
-                    Box(
-                        modifier = Modifier
-                            .size(10.dp)
-                            .clip(CircleShape)
-                            .background(DarkGreen)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(Dimens.space12))
 
             Box(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(RoundedCornerShape(Dimens.cornerMedium))
-                    .background(Color(0xFFEFF7F2)),
+                    .background(Color(0xFFEAF6EE)),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
@@ -159,7 +141,7 @@ fun SubscriptionOptionCard(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(Dimens.space4))
-                            .background(Color(0xFFE2F3E7))
+                            .background(Color(0xFFEAF6EE))
                             .padding(horizontal = Dimens.space8, vertical = 2.dp)
                     ) {
                         Text(

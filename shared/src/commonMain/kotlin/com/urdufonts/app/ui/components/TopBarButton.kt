@@ -31,7 +31,7 @@ fun TopBarButton(
     contentDescription: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    iconSize: Int = 16,
+    iconSize: Int = 18,
     tint: Color? = null
 ) {
     Box(

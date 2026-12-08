@@ -67,7 +67,8 @@ fun StylesScreen(
             containerColor = Color.Transparent,
             topBar = {
                 SimpleTopAppBar(
-                    title = "Urdu Font Styles",
+                    title = "Styles",
+                    onSearchClick = onSearchClick,
                     onCartClick = onCartClick,
                     onSubscriptionClick = onSubscriptionClick,
                     showSubscriptionIcon = true
@@ -79,14 +80,6 @@ fun StylesScreen(
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp)) {
-                    CustomSearchBar(
-                        readOnly = true,
-                        placeholderText = "Search fonts, categories, styles...",
-                        onClick = onSearchClick,
-                        modifier = Modifier.padding(horizontal = 0.dp)
-                    )
-                }
 
                 when {
                     uiState.isLoading -> {

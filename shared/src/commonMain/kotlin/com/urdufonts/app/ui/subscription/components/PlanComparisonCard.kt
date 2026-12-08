@@ -72,7 +72,7 @@ fun PlanComparisonCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(Dimens.cornerLarge))
-            .background(Color.White)
+            .background(Color(0xFFFBF6EA))
             .padding(Dimens.space16),
         verticalArrangement = Arrangement.spacedBy(Dimens.space8)
     ) {
@@ -117,7 +117,7 @@ fun PlanComparisonCard(
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
                         .height(28.dp)
-                        .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0f), Color.White)))
+                        .background(Brush.verticalGradient(listOf(Color(0xFFFBF6EA).copy(alpha = 0f), Color(0xFFFBF6EA))))
                 )
             }
         }

@@ -61,21 +61,14 @@ fun StyleItemCard(
             .addPressEffect {
                 onClick()
             }
-            .bakedSoftShadow(
-                shadowColor = HeadingBlackColor.copy(0.03f),
-                offsetY = (0).dp,
-                blurValue = 8.dp,
-                borderRadius = 12.dp
-
-            )
             .clip(StyleCardShape)
-            .background(brush = StyleCardBackgroundBrush)
+            .background(androidx.compose.ui.graphics.Color.White)
             .border(
                 width = 1.dp,
-                color = GreyColor.copy(alpha = 0.05f),
+                color = com.urdufonts.app.ui.theme.LineColor,
                 shape = StyleCardShape
             )
-            .padding(horizontal = 24.dp, vertical = 8.dp),
+            .padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
         contentAlignment = Alignment.CenterStart
     ) {
         Row(
@@ -84,10 +77,10 @@ fun StyleItemCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = style.title,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = GreyColor,
+                text = style.title.replaceFirstChar { it.uppercase() },
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Medium,
+                color = HeadingBlackColor,
                 lineHeight = 20.sp,
                 fontFamily = NunitoFontFamily
 
@@ -99,8 +92,15 @@ fun StyleItemCard(
                     com.urdufonts.app.ui.util.CardImageRequests.style(context, style.thumbnailUrl)
                 },
                 contentDescription = style.title,
-                modifier = Modifier.height(36.dp),
-                colorFilter = ColorFilter.tint(AppColor)
+                modifier = Modifier.weight(1f).height(36.dp),
+                alignment = Alignment.CenterEnd,
+                colorFilter = ColorFilter.tint(com.urdufonts.app.ui.theme.DarkGreen)
+            )
+            Text(
+                text = "›",
+                fontSize = 22.sp,
+                color = GreyColor,
+                modifier = Modifier.padding(start = 12.dp)
             )
         }
     }

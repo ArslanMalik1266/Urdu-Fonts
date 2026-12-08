@@ -34,8 +34,8 @@ fun SimpleBottomNavigationBar(
     modifier: Modifier = Modifier,
     barColor: Color = Color(0xFFFFFFFF),
     indicatorColor: Color = AppColor,
-    iconTint: Color = Color(0xFF888888),
-    barHeight: Dp = 72.dp,
+    iconTint: Color = com.urdufonts.app.ui.theme.GreyColor,
+    barHeight: Dp = 64.dp,
 ) {
     val density = LocalDensity.current
     val itemCount = items.size
@@ -98,14 +98,7 @@ fun SimpleBottomNavigationBar(
         modifier = modifier
             .fillMaxWidth()
             .height(barHeight)
-            .shadow(
-                elevation = 8.dp,
-                shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
-            )
-            .background(
-                color = barColor,
-                shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
-            )
+            .background(color = barColor)
             .layout { measurable, constraints ->
                 val width = constraints.maxWidth.toFloat()
                 if (rowWidthPx != width) rowWidthPx = width
@@ -119,7 +112,7 @@ fun SimpleBottomNavigationBar(
                 .fillMaxWidth()
                 .height(1.dp)
                 .align(Alignment.TopCenter)
-                .background(Color(0x0F000000))
+                .background(com.urdufonts.app.ui.theme.LineColor)
         )
 
         // ── 2. Top-Aligned Indicator Pill with Physics Stretch ──
@@ -165,7 +158,7 @@ fun SimpleBottomNavigationBar(
                 val isSelected = index == selectedIndex
 
                 val iconScale by animateFloatAsState(
-                    targetValue = if (isSelected) 1.15f else 1.0f,
+                    targetValue = if (isSelected) 1.05f else 1.0f,
                     animationSpec = spring(
                         dampingRatio = Spring.DampingRatioMediumBouncy,
                         stiffness = Spring.StiffnessMedium
@@ -189,7 +182,7 @@ fun SimpleBottomNavigationBar(
                     Icon(
                         imageVector = vectorResource(currentIconRes),
                         contentDescription = item.label,
-                        tint = if (isSelected) indicatorColor else iconTint,
+                        tint = if (isSelected) Color.Unspecified else iconTint,
                         modifier = Modifier
                             .size(24.dp)
                             .graphicsLayer {

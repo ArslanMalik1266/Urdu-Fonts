@@ -41,17 +41,17 @@ fun AppTopBar(
         actions = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.padding(end = 8.dp)
             ) {
                 TopBarButton(
-                    iconRes = Res.drawable.ic_settings,
+                    iconRes = Res.drawable.ic_search,
                     onClick = onMenuClick,
-                    contentDescription = "Settings"
+                    contentDescription = "Search"
                 )
                 if (showSubscriptionIcon) {
                     TopBarButton(
-                        iconRes = Res.drawable.ic_diamond,
+                        iconRes = Res.drawable.ic_crown,
                         onClick = onSubscriptionClick,
                         contentDescription = "Subscription",
                         tint = AppColor

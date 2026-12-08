@@ -1,5 +1,13 @@
 package com.urdufonts.app.ui.home
 
+import androidx.compose.ui.graphics.drawscope.rotate
+
+import androidx.compose.ui.draw.clip
+
+import androidx.compose.foundation.clickable
+
+import androidx.compose.foundation.border
+
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -76,11 +84,12 @@ fun HomeScreen(
                 detectTapGestures(onTap = { focusManager.clearFocus() })
             }
     ) {
+        HeaderPattern(modifier = Modifier.fillMaxWidth().height(260.dp))
         Scaffold(
             containerColor = Color.Transparent,
             topBar = {
                 AppTopBar(
-                    onMenuClick = onMenuClick,
+                    onMenuClick = onSearchClick,
                     onCartClick = { },
                     onSubscriptionClick = onSubscriptionClick,
                     showSubscriptionIcon = true
@@ -93,11 +102,10 @@ fun HomeScreen(
                     .padding(innerPadding)
             ) {
                 Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 4.dp)) {
-                    CustomSearchBar(
-                        readOnly = true,
-                        placeholderText = "Search fonts, categories, styles...",
-                        onClick = onSearchClick,
-                        modifier = Modifier.padding(horizontal = 0.dp)
+                    HomeHero(
+                        categories = uiState.availableCategories,
+                        selectedSlug = uiState.appliedCategories.singleOrNull(),
+                        onSelect = viewModel::selectQuickCategory
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -113,7 +121,7 @@ fun HomeScreen(
                             fontWeight = FontWeight.SemiBold,
                             lineHeight = 20.sp,
                             fontFamily = NunitoFontFamily,
-                            color = HeadingBlackColor.copy(alpha = 0.8f)
+                            color = HeadingBlackColor
                         )
                         FilterButton(
                             onClick = { viewModel.showFilterSheet() },
@@ -176,8 +184,8 @@ fun HomeScreen(
                                 LazyColumn(
                                     state = listState,
                                     modifier = Modifier.springOverscroll(),
-                                    contentPadding = PaddingValues(top = 16.dp, bottom = 16.dp),
-                                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                                    contentPadding = PaddingValues(top = 8.dp, bottom = 16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     itemsIndexed(
                                         items = uiState.fonts,
@@ -197,12 +205,7 @@ fun HomeScreen(
                                                     onFontClick = { onFontClick(fontItem.id.toString()) }
                                                 )
                                             }
-                                            if (showDivider) {
-                                                HorizontalDivider(
-                                                    thickness = 0.5.dp,
-                                                    color = GreyColor.copy(alpha = 0.2f)
-                                                )
-                                            }
+
                                         }
 
                                         // Small native after the 2nd font, then after every 7 more
@@ -216,7 +219,7 @@ fun HomeScreen(
                                         }
                                     }
 
-                                    item { Spacer(modifier = Modifier.height(60.dp)) }
+                                    item { Spacer(modifier = Modifier.height(88.dp)) }
                                 }
                             }
                         }
@@ -234,10 +237,98 @@ fun HomeScreen(
                 onToggleStyle = viewModel::toggleStyle,
                 onToggleSection = viewModel::toggleFilterSection,
                 onClearAll = viewModel::clearAllFilters,
+                onSelectSort = viewModel::selectSort,
+                onSelectWeight = viewModel::selectWeight,
                 onApplyFilters = viewModel::applyFiltersAndClose,
                 onToggleCategoriesGrid = viewModel::toggleCategoriesGrid,
                 onToggleStylesGrid = viewModel::toggleStylesGrid
             )
+        }
+    }
+}
+
+
+@Composable
+private fun HomeHero(
+    categories: List<com.urdufonts.app.domain.models.FontClassifier>,
+    selectedSlug: String?,
+    onSelect: (String?) -> Unit
+) {
+    Column {
+        Text(
+            text = "Largest Urdu Fonts Library",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.SemiBold,
+            fontFamily = NunitoFontFamily,
+            color = HeadingBlackColor
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            listOf("1000+" to "Urdu fonts", "800+" to "Free fonts", "150+" to "Font families").forEach { (n, l) ->
+                Column {
+                    Text(n, fontSize = 18.sp, fontWeight = FontWeight.Bold, fontFamily = NunitoFontFamily, color = com.urdufonts.app.ui.theme.DarkGreen)
+                    Text(l, fontSize = 11.sp, fontWeight = FontWeight.Medium, fontFamily = NunitoFontFamily, color = GreyColor)
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(14.dp))
+        val priority = remember { listOf("nastaliq", "naskh", "thuluth", "ruqaa", "diwani", "kufic") }
+        val ordered = remember(categories) {
+            categories.sortedWith(compareBy({ priority.indexOf(it.title.lowercase()).let { i -> if (i < 0) Int.MAX_VALUE else i } }, { it.title.lowercase() }))
+        }
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            item(key = "all") { HomeChip("All", selectedSlug == null) { onSelect(null) } }
+            items(ordered.size, key = { ordered[it].slug }) { i ->
+                val c = ordered[i]
+                HomeChip(c.title, selectedSlug == c.slug) { onSelect(if (selectedSlug == c.slug) null else c.slug) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HomeChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
+    Box(
+        modifier = Modifier
+            .clip(shape)
+            .background(if (selected) com.urdufonts.app.ui.theme.Mint else Color.White)
+            .border(1.dp, if (selected) com.urdufonts.app.ui.theme.AppColor else com.urdufonts.app.ui.theme.LineColor, shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 7.dp)
+    ) {
+        Text(
+            text = label,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium,
+            fontFamily = NunitoFontFamily,
+            color = if (selected) com.urdufonts.app.ui.theme.DarkGreen else HeadingBlackColor
+        )
+    }
+}
+
+
+/** Faint geometric (8-point star) pattern behind the Home header, fading downwards. */
+@Composable
+private fun HeaderPattern(modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier = modifier) {
+        val cell = 44.dp.toPx()
+        val r = cell * 0.32f
+        val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx())
+        var y = cell / 2
+        while (y < size.height) {
+            val alpha = 0.07f * (1f - y / size.height)
+            val color = com.urdufonts.app.ui.theme.DarkGreen.copy(alpha = alpha)
+            var x = cell / 2
+            while (x < size.width + cell) {
+                // Two overlapping squares, one rotated 45 degrees: the classic khatam star
+                drawRect(color, topLeft = androidx.compose.ui.geometry.Offset(x - r, y - r), size = androidx.compose.ui.geometry.Size(r * 2, r * 2), style = stroke)
+                rotate(45f, pivot = androidx.compose.ui.geometry.Offset(x, y)) {
+                    drawRect(color, topLeft = androidx.compose.ui.geometry.Offset(x - r, y - r), size = androidx.compose.ui.geometry.Size(r * 2, r * 2), style = stroke)
+                }
+                x += cell
+            }
+            y += cell
         }
     }
 }

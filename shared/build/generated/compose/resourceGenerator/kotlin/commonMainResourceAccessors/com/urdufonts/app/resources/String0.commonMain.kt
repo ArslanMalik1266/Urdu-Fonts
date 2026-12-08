@@ -446,7 +446,7 @@ public val Res.string.subscription_secure_payment: StringResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(444_032_356)
+@delegate:ResourceContentHash(1_695_487_828)
 public val Res.string.subscription_subtitle: StringResource by lazy {
       StringResource("string:subscription_subtitle", "subscription_subtitle", setOf(
         ResourceItem(setOf(), "${MD}values/strings.commonMain.cvr", 1081, 109),

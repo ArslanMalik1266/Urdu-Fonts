@@ -59,6 +59,12 @@ actual val supportsBackgroundBlur: Boolean = true
 
 actual class ExternalNavigator {
 
+    actual fun shareText(text: String) {
+        val controller = platform.UIKit.UIActivityViewController(activityItems = listOf(text), applicationActivities = null)
+        platform.UIKit.UIApplication.sharedApplication.keyWindow?.rootViewController
+            ?.presentViewController(controller, animated = true, completion = null)
+    }
+
     actual fun openEmailSupport(email: String) {
         val subject = encode("Support - Urdu Fonts App")
         if (!open("mailto:$email?subject=$subject")) showToast("No email app is set up")

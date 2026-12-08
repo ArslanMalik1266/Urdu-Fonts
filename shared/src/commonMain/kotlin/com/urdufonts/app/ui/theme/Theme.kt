@@ -17,9 +17,16 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = DarkGreen,
+    onPrimary = androidx.compose.ui.graphics.Color.White,
+    secondary = AppColor,
+    tertiary = YellowColor,
+    background = androidx.compose.ui.graphics.Color.White,
+    surface = androidx.compose.ui.graphics.Color.White,
+    onBackground = Ink,
+    onSurface = Ink,
+    surfaceVariant = FieldColor,
+    outline = LineColor
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
@@ -36,7 +43,7 @@ private val LightColorScheme = lightColorScheme(
 fun UrduFontsTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = (if (dynamicColor) com.urdufonts.app.ui.platform.dynamicColorScheme(darkTheme) else null)

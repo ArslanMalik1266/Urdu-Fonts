@@ -75,28 +75,28 @@ public val Res.drawable.ic_apple: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(-1_269_581_124)
+@delegate:ResourceContentHash(63_513_130)
 public val Res.drawable.ic_arrow_down: DrawableResource by lazy {
       DrawableResource("drawable:ic_arrow_down", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_arrow_down.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-1_532_799_133)
+@delegate:ResourceContentHash(-258_699_450)
 public val Res.drawable.ic_arrow_up: DrawableResource by lazy {
       DrawableResource("drawable:ic_arrow_up", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_arrow_up.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(386_849_175)
+@delegate:ResourceContentHash(1_529_537_072)
 public val Res.drawable.ic_back: DrawableResource by lazy {
       DrawableResource("drawable:ic_back", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_back.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-2_127_212_111)
+@delegate:ResourceContentHash(-1_844_705_317)
 public val Res.drawable.ic_bold: DrawableResource by lazy {
       DrawableResource("drawable:ic_bold", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_bold.xml", -1, -1),
@@ -117,35 +117,35 @@ public val Res.drawable.ic_cart: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(382_369_909)
+@delegate:ResourceContentHash(-1_001_731_719)
 public val Res.drawable.ic_categories: DrawableResource by lazy {
       DrawableResource("drawable:ic_categories", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_categories.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(2_028_415_542)
+@delegate:ResourceContentHash(-128_680_519)
 public val Res.drawable.ic_categories_selected: DrawableResource by lazy {
       DrawableResource("drawable:ic_categories_selected", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_categories_selected.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_211_871_942)
+@delegate:ResourceContentHash(-1_854_667_748)
 public val Res.drawable.ic_chevron_right: DrawableResource by lazy {
       DrawableResource("drawable:ic_chevron_right", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_chevron_right.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(612_774_367)
+@delegate:ResourceContentHash(-848_183_282)
 public val Res.drawable.ic_clear_cache: DrawableResource by lazy {
       DrawableResource("drawable:ic_clear_cache", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_clear_cache.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(846_914_488)
+@delegate:ResourceContentHash(-673_400_700)
 public val Res.drawable.ic_close: DrawableResource by lazy {
       DrawableResource("drawable:ic_close", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_close.xml", -1, -1),
@@ -159,35 +159,35 @@ public val Res.drawable.ic_cloud_download: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(-737_963_851)
+@delegate:ResourceContentHash(-2_066_963_826)
 public val Res.drawable.ic_crown: DrawableResource by lazy {
       DrawableResource("drawable:ic_crown", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_crown.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_301_988_926)
+@delegate:ResourceContentHash(1_041_681_400)
 public val Res.drawable.ic_developer: DrawableResource by lazy {
       DrawableResource("drawable:ic_developer", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_developer.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-1_638_903_306)
+@delegate:ResourceContentHash(-1_839_173_454)
 public val Res.drawable.ic_diamond: DrawableResource by lazy {
       DrawableResource("drawable:ic_diamond", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_diamond.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(769_836_097)
+@delegate:ResourceContentHash(1_091_560_102)
 public val Res.drawable.ic_download: DrawableResource by lazy {
       DrawableResource("drawable:ic_download", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_download.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_156_639_558)
+@delegate:ResourceContentHash(-118_670_624)
 public val Res.drawable.ic_downloaded: DrawableResource by lazy {
       DrawableResource("drawable:ic_downloaded", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_downloaded.xml", -1, -1),
@@ -201,56 +201,56 @@ public val Res.drawable.ic_drawer: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(1_835_618_524)
+@delegate:ResourceContentHash(-403_394_935)
 public val Res.drawable.ic_drawer_privacy: DrawableResource by lazy {
       DrawableResource("drawable:ic_drawer_privacy", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_drawer_privacy.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_182_228_999)
+@delegate:ResourceContentHash(-1_338_039_324)
 public val Res.drawable.ic_drawer_profile: DrawableResource by lazy {
       DrawableResource("drawable:ic_drawer_profile", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_drawer_profile.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-1_677_276_118)
+@delegate:ResourceContentHash(1_790_634_721)
 public val Res.drawable.ic_drawer_rate: DrawableResource by lazy {
       DrawableResource("drawable:ic_drawer_rate", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_drawer_rate.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-307_846_637)
+@delegate:ResourceContentHash(-380_305_928)
 public val Res.drawable.ic_drawer_support: DrawableResource by lazy {
       DrawableResource("drawable:ic_drawer_support", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_drawer_support.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-2_042_165_830)
+@delegate:ResourceContentHash(550_221_441)
 public val Res.drawable.ic_email: DrawableResource by lazy {
       DrawableResource("drawable:ic_email", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_email.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(836_419_770)
+@delegate:ResourceContentHash(2_095_214_412)
 public val Res.drawable.ic_error: DrawableResource by lazy {
       DrawableResource("drawable:ic_error", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_error.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_677_262_018)
+@delegate:ResourceContentHash(-267_342_210)
 public val Res.drawable.ic_eye_closed: DrawableResource by lazy {
       DrawableResource("drawable:ic_eye_closed", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_eye_closed.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(794_233_778)
+@delegate:ResourceContentHash(-1_008_135_930)
 public val Res.drawable.ic_eye_open: DrawableResource by lazy {
       DrawableResource("drawable:ic_eye_open", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_eye_open.xml", -1, -1),
@@ -271,21 +271,21 @@ public val Res.drawable.ic_file_size: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(457_550_824)
+@delegate:ResourceContentHash(-1_350_506_147)
 public val Res.drawable.ic_filter: DrawableResource by lazy {
       DrawableResource("drawable:ic_filter", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_filter.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(161_611_143)
+@delegate:ResourceContentHash(-1_586_856_762)
 public val Res.drawable.ic_font_family: DrawableResource by lazy {
       DrawableResource("drawable:ic_font_family", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_font_family.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-839_161_406)
+@delegate:ResourceContentHash(827_973_371)
 public val Res.drawable.ic_format: DrawableResource by lazy {
       DrawableResource("drawable:ic_format", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_format.xml", -1, -1),
@@ -299,14 +299,14 @@ public val Res.drawable.ic_google: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(1_314_180_735)
+@delegate:ResourceContentHash(-733_683_327)
 public val Res.drawable.ic_home: DrawableResource by lazy {
       DrawableResource("drawable:ic_home", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_home.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-1_167_962_388)
+@delegate:ResourceContentHash(1_726_692_241)
 public val Res.drawable.ic_home_selected: DrawableResource by lazy {
       DrawableResource("drawable:ic_home_selected", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_home_selected.xml", -1, -1),
@@ -320,7 +320,7 @@ public val Res.drawable.ic_infinity: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(-1_500_858_986)
+@delegate:ResourceContentHash(2_103_130_857)
 public val Res.drawable.ic_language: DrawableResource by lazy {
       DrawableResource("drawable:ic_language", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_language.xml", -1, -1),
@@ -341,21 +341,21 @@ public val Res.drawable.ic_launcher_foreground: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(1_479_783_494)
+@delegate:ResourceContentHash(44_848_449)
 public val Res.drawable.ic_logout: DrawableResource by lazy {
       DrawableResource("drawable:ic_logout", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_logout.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-714_331_507)
+@delegate:ResourceContentHash(143_868_397)
 public val Res.drawable.ic_no_ads: DrawableResource by lazy {
       DrawableResource("drawable:ic_no_ads", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_no_ads.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_759_883_981)
+@delegate:ResourceContentHash(-1_981_825_081)
 public val Res.drawable.ic_no_wifi: DrawableResource by lazy {
       DrawableResource("drawable:ic_no_wifi", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_no_wifi.xml", -1, -1),
@@ -369,35 +369,42 @@ public val Res.drawable.ic_notification: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(-1_953_080_565)
+@delegate:ResourceContentHash(-2_140_772_436)
 public val Res.drawable.ic_pass: DrawableResource by lazy {
       DrawableResource("drawable:ic_pass", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_pass.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-197_904_716)
+@delegate:ResourceContentHash(-2_066_963_826)
 public val Res.drawable.ic_premium: DrawableResource by lazy {
       DrawableResource("drawable:ic_premium", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_premium.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-627_833_797)
+@delegate:ResourceContentHash(-1_391_347_815)
 public val Res.drawable.ic_search: DrawableResource by lazy {
       DrawableResource("drawable:ic_search", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_search.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_776_748_770)
+@delegate:ResourceContentHash(2_054_055_996)
 public val Res.drawable.ic_settings: DrawableResource by lazy {
       DrawableResource("drawable:ic_settings", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_settings.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-561_820_820)
+@delegate:ResourceContentHash(239_167_802)
+public val Res.drawable.ic_settings_selected: DrawableResource by lazy {
+      DrawableResource("drawable:ic_settings_selected", setOf(
+        ResourceItem(setOf(), "${MD}drawable/ic_settings_selected.xml", -1, -1),
+      ))
+    }
+
+@delegate:ResourceContentHash(-387_476_839)
 public val Res.drawable.ic_share: DrawableResource by lazy {
       DrawableResource("drawable:ic_share", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_share.xml", -1, -1),
@@ -411,70 +418,70 @@ public val Res.drawable.ic_six_months: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(-738_649_628)
+@delegate:ResourceContentHash(1_540_701_980)
 public val Res.drawable.ic_sp_add: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_add", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_add.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-794_201_919)
+@delegate:ResourceContentHash(1_547_825_221)
 public val Res.drawable.ic_sp_alert: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_alert", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_alert.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-1_937_088_043)
+@delegate:ResourceContentHash(-962_928_368)
 public val Res.drawable.ic_sp_attachment: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_attachment", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_attachment.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(2_026_603_725)
+@delegate:ResourceContentHash(1_529_537_072)
 public val Res.drawable.ic_sp_back: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_back", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_back.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-1_488_073_804)
+@delegate:ResourceContentHash(661_330_976)
 public val Res.drawable.ic_sp_bell: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_bell", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_bell.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_888_009_592)
+@delegate:ResourceContentHash(-1_854_667_748)
 public val Res.drawable.ic_sp_chevron_right: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_chevron_right", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_chevron_right.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-1_347_059_462)
+@delegate:ResourceContentHash(-1_694_982_890)
 public val Res.drawable.ic_sp_clock: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_clock", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_clock.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(201_271_086)
+@delegate:ResourceContentHash(-673_400_700)
 public val Res.drawable.ic_sp_close: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_close", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_close.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(366_848_150)
+@delegate:ResourceContentHash(1_091_560_102)
 public val Res.drawable.ic_sp_download: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_download", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_download.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_510_035_783)
+@delegate:ResourceContentHash(-1_947_661_582)
 public val Res.drawable.ic_sp_file: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_file", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_file.xml", -1, -1),
@@ -488,28 +495,28 @@ public val Res.drawable.ic_sp_help_circle: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(-1_861_764_396)
+@delegate:ResourceContentHash(-1_001_698_364)
 public val Res.drawable.ic_sp_image: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_image", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_image.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_744_922_669)
+@delegate:ResourceContentHash(-636_820_753)
 public val Res.drawable.ic_sp_message: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_message", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_message.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(2_043_281_601)
+@delegate:ResourceContentHash(783_870_701)
 public val Res.drawable.ic_sp_send: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_send", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_send.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-794_201_919)
+@delegate:ResourceContentHash(-1_475_589_327)
 public val Res.drawable.ic_sp_warning: DrawableResource by lazy {
       DrawableResource("drawable:ic_sp_warning", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_sp_warning.xml", -1, -1),
@@ -523,28 +530,28 @@ public val Res.drawable.ic_star: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(744_216_709)
+@delegate:ResourceContentHash(-1_189_532_387)
 public val Res.drawable.ic_styles: DrawableResource by lazy {
       DrawableResource("drawable:ic_styles", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_styles.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(1_935_863_889)
+@delegate:ResourceContentHash(1_681_295_929)
 public val Res.drawable.ic_styles_selected: DrawableResource by lazy {
       DrawableResource("drawable:ic_styles_selected", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_styles_selected.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-1_494_687_822)
+@delegate:ResourceContentHash(-1_147_747_651)
 public val Res.drawable.ic_tick: DrawableResource by lazy {
       DrawableResource("drawable:ic_tick", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_tick.xml", -1, -1),
       ))
     }
 
-@delegate:ResourceContentHash(-1_927_147_220)
+@delegate:ResourceContentHash(1_636_151_666)
 public val Res.drawable.ic_underline: DrawableResource by lazy {
       DrawableResource("drawable:ic_underline", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_underline.xml", -1, -1),
@@ -565,7 +572,7 @@ public val Res.drawable.ic_urdu_canvas_promo: DrawableResource by lazy {
       ))
     }
 
-@delegate:ResourceContentHash(-1_212_182_558)
+@delegate:ResourceContentHash(-1_586_856_762)
 public val Res.drawable.ic_weights: DrawableResource by lazy {
       DrawableResource("drawable:ic_weights", setOf(
         ResourceItem(setOf(), "${MD}drawable/ic_weights.xml", -1, -1),
@@ -734,6 +741,7 @@ internal fun _collectCommonMainDrawable0Resources(map: MutableMap<String, Drawab
   map.put("ic_premium", Res.drawable.ic_premium)
   map.put("ic_search", Res.drawable.ic_search)
   map.put("ic_settings", Res.drawable.ic_settings)
+  map.put("ic_settings_selected", Res.drawable.ic_settings_selected)
   map.put("ic_share", Res.drawable.ic_share)
   map.put("ic_six_months", Res.drawable.ic_six_months)
   map.put("ic_sp_add", Res.drawable.ic_sp_add)

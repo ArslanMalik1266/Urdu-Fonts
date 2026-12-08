@@ -24,6 +24,7 @@ fun MyBottomNavigationBar(
             NavBarItem(screen = Screen.Home, icon = Res.drawable.ic_home, selectedIcon = Res.drawable.ic_home_selected, label = "Home"),
             NavBarItem(screen = Screen.styles, icon = Res.drawable.ic_styles, selectedIcon = Res.drawable.ic_styles_selected, label = "Styles"),
             NavBarItem(screen = Screen.categories, icon = Res.drawable.ic_categories, selectedIcon = Res.drawable.ic_categories_selected, label = "Categories"),
+            NavBarItem(screen = Screen.Settings, icon = Res.drawable.ic_settings, selectedIcon = Res.drawable.ic_settings_selected, label = "Settings"),
         )
     }
 

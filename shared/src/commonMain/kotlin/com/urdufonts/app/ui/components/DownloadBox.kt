@@ -25,17 +25,17 @@ fun DownloadBox(
 ) {
     Box(
         modifier = Modifier
-            .size(28.dp)
+            .size(32.dp)
             .clip(CircleShape)
-            .background(GreyColor.copy(0.1f))
+            .background(com.urdufonts.app.ui.theme.Mint)
             .addPressEffect{ onClick() },
         contentAlignment = Alignment.Center
     ) {
         Image(
             painter = painterResource(Res.drawable.ic_download),
             contentDescription ="Download",
-            modifier = Modifier.size(10.dp),
-            colorFilter = ColorFilter.tint(GreyColor.copy(0.5f))
+            modifier = Modifier.size(16.dp),
+            colorFilter = ColorFilter.tint(com.urdufonts.app.ui.theme.DarkGreen)
         )
     }
 }

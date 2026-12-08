@@ -263,7 +263,13 @@ fun FontDetailScreen(
             DetailTopAppBar(
                 title = uiState.fontDetail?.name ?: "",
                 onBackClick = onBackClick,
-                onShareClick = onShareClick
+                onShareClick = {
+                    val name = uiState.fontDetail?.name
+                    if (name != null) {
+                        externalNavigator.shareText("Check out the $name Urdu font on Urdu Fonts: https://play.google.com/store/apps/details?id=com.urdufonts.app")
+                    }
+                    onShareClick()
+                }
             )
         },
         bottomBar = {
@@ -342,12 +348,12 @@ fun FontDetailScreen(
             if (uiState.errorMessage == null && isContentReady) {
                 if (uiState.fontDetail?.isPremium == true && !uiState.isProUser) {
                     // Premium font, not unlocked: never try to download (the API sends no file); sell it instead
-                    UnlockPremiumButton(isExpanded = isExpanded, onClick = onNavigateToSubscription)
+                    UnlockPremiumButton(isExpanded = true, onClick = onNavigateToSubscription)
                 } else {
                     AnimatedDownloadButton(
                         downloadState = uiState.downloadState, // 🟢 Passed download state
                         progress = uiState.downloadProgress,   // 🟢 Passed progress value
-                        isExpanded = isExpanded,
+                        isExpanded = true,
                         onClick = { viewModel.downloadFont() } // 🟢 Updated click action
                     )
                 }
@@ -448,6 +454,8 @@ private fun FontDetailContent(
 
     val scrollDerivedTab = when {
         isAtTop -> DetailTab.FONT
+        // At the very bottom the Info section can't reach the threshold line, so select it explicitly
+        scrollState.maxValue > 0 && scrollState.value >= scrollState.maxValue - 8 -> DetailTab.INFO
         else -> {
             val currentY = scrollY + thresholdPx
             when {
@@ -485,6 +493,7 @@ private fun FontDetailContent(
             .background(Color.White)
     ) {
         DetailTabRow(
+            modifier = Modifier.background(com.urdufonts.app.ui.theme.HeaderWash),
             selectedTab = activeTab,
             onTabSelected = { tab ->
                 onTabSelected(tab)
@@ -516,7 +525,14 @@ private fun FontDetailContent(
             // ── FONT section ─────────────────────────────────────────
             Column(
                 modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(com.urdufonts.app.ui.theme.HeaderWash, com.urdufonts.app.ui.theme.CreamWash)
+                        )
+                    )
                     .padding(horizontal = 16.dp)
+                    .padding(bottom = 16.dp)
                     .onGloballyPositioned { coords ->
                         fontSectionY = coords.positionInParent().y
                         fontSectionH = coords.size.height.toFloat()
@@ -527,7 +543,8 @@ private fun FontDetailContent(
                     fontFamily = initialFontFamily,
                     fallbackImageUrl = if (uiState.fontFileUnavailable) detail.featureImageUrl else null,
                     previewText = previewText,
-                    fontSizePx = uiState.previewFontSizePx,
+                    // The header specimen is shown large, like the design; the slider still grows it further
+                    fontSizePx = maxOf(uiState.previewFontSizePx, 32f),
                     isBoldEnabled = uiState.isBoldEnabled,
                     isUnderlineEnabled = uiState.isUnderlineEnabled,
                 )
@@ -544,6 +561,7 @@ private fun FontDetailContent(
             val promoAndMetadata: @Composable () -> Unit = {
                 UrduCanvasPromoCard(
                     onOpenApp = onOpenUrduCanvas,
+                    fontName = detail.name,
                     modifier = Modifier.padding(horizontal = 16.dp)
                 )
                 Spacer(modifier = Modifier.height(24.dp))
@@ -587,8 +605,6 @@ private fun FontDetailContent(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            promoAndMetadata()
-
             // ── WEIGHTS section ──────────────────────────────────────
             Column(
                 modifier = Modifier
@@ -614,44 +630,45 @@ private fun FontDetailContent(
                 } else {
                     fontWeights.forEachIndexed { index, (weightName, weightFamily) ->
                         val isSelected = index == selectedWeightIndex
-                        Row(
+                        // Design: weight name on top, the sample in that weight under it, a hairline between rows
+                        Column(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .addPressEffect {
                                     onWeightSelected(index)
                                 }
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(
-                                    GreyColor.copy(alpha = 0.05f)
-                                )
-                                .border(
-                                    width = 1.dp,
-                                    color = Color.Transparent,
-                                    shape = RoundedCornerShape(10.dp)
-                                )
-
-                                .padding(horizontal = 14.dp, vertical = 12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                                .padding(vertical = 10.dp)
                         ) {
                             Text(
                                 text = weightName,
                                 fontSize = 13.sp,
                                 color = GreyColor,
-                                fontWeight = FontWeight.Normal,
+                                fontWeight = FontWeight.Medium,
                                 fontFamily = NunitoFontFamily
                             )
+                            Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = previewText,
-                                fontSize = 16.sp,
+                                fontSize = 20.sp,
                                 fontFamily = weightFamily,
-                                color = HeadingBlackColor
+                                color = HeadingBlackColor,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
+                        if (index < fontWeights.lastIndex) {
+                            androidx.compose.material3.HorizontalDivider(
+                                thickness = 1.dp,
+                                color = com.urdufonts.app.ui.theme.LineColor
+                            )
+                        }
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+            // Design order: Weights, then the Urdu Canvas card, then About
+            promoAndMetadata()
 
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -725,7 +742,7 @@ internal fun DetailTabRow(
                         modifier = Modifier
                             .width(32.dp)
                             .height(2.dp)
-                            .background(AppColor, RoundedCornerShape(2.dp))
+                            .background(com.urdufonts.app.ui.theme.DarkGreen, RoundedCornerShape(2.dp))
                     )
                 }
             }
@@ -749,7 +766,7 @@ private fun FontPreviewCard(
             .fillMaxWidth()
             .height(150.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(color = GreyColor.copy(alpha = 0.06f))
+            .background(color = Color.Transparent)
             .springOverscroll()
             .verticalScroll(cardScrollState)
             .padding(horizontal = 8.dp, vertical = 8.dp),
@@ -813,16 +830,16 @@ private fun MetadataRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         if (isPremium) PremiumBadge()
+        categories.forEach { category ->
+            MetadataChip(text = category.title)
+        }
+        Spacer(modifier = Modifier.weight(1f))
         Text(
-            text = "Weight: $fontWeight",
+            text = "Weights: $fontWeight",
             fontSize = 12.sp,
             color = GreyColor,
             fontFamily = NunitoFontFamily
         )
-        Text(text = "|", fontSize = 12.sp, color = GreyColor.copy(alpha = 0.4f), fontFamily = NunitoFontFamily)
-        categories.forEach { category ->
-            MetadataChip(text = category.title)
-        }
     }
 }
 
@@ -832,14 +849,15 @@ private fun MetadataChip(text: String, modifier: Modifier = Modifier) {
         modifier = modifier
             .addPressEffect()
             .clip(RoundedCornerShape(14.dp))
-            .background(AppColor.copy(alpha = 0.05f))
-            .border(BorderStroke(0.5.dp, AppColor.copy(alpha = 0.5f)), RoundedCornerShape(14.dp))
+            .background(com.urdufonts.app.ui.theme.Mint)
+            .border(BorderStroke(1.dp, com.urdufonts.app.ui.theme.LineColor), RoundedCornerShape(14.dp))
             .padding(horizontal = 8.dp, vertical = 4.dp)
     ) {
         Text(
             text = text,
-            fontSize = 10.sp,
-            color = HeadingBlackColor,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium,
+            color = com.urdufonts.app.ui.theme.DarkGreen,
             fontFamily = NunitoFontFamily
         )
     }
@@ -851,7 +869,7 @@ private fun SectionHeading(text: String, modifier: Modifier = Modifier) {
         text = text,
         fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
-        color = GreyColor,
+        color = HeadingBlackColor,
         modifier = modifier,
         fontFamily = NunitoFontFamily
     )
@@ -874,7 +892,21 @@ private fun PreviewControlsSection(
     val focusRequester = remember { FocusRequester() }
     var isFocused by remember { mutableStateOf(false) }
 
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color.White)
+            .border(1.dp, if (isFocused) AppColor else com.urdufonts.app.ui.theme.LineColor, RoundedCornerShape(16.dp))
+            .padding(12.dp)
+    ) {
+        Text(
+            text = "Type your own text",
+            fontSize = 12.sp,
+            color = GreyColor,
+            fontFamily = NunitoFontFamily
+        )
+        Spacer(modifier = Modifier.height(4.dp))
 
         AnimatedVisibility(
             visible = isFocused,
@@ -939,13 +971,10 @@ private fun PreviewControlsSection(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(
-                    if (isFocused) AppColor.copy(alpha = 0.04f)
-                    else GreyColor.copy(alpha = 0.06f)
-                )
+                .background(Color.White)
                 .border(
-                    width = 1.dp,
-                    color = if (isFocused) AppColor.copy(alpha = 0.3f) else Color.Transparent,
+                    width = 0.dp,
+                    color = Color.Transparent,
                     shape = RoundedCornerShape(16.dp)
                 )
                 .padding(horizontal = 12.dp, vertical = 8.dp)
@@ -977,7 +1006,8 @@ private fun PreviewControlsSection(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "${fontSizePx.toInt()}px", fontSize = 12.sp, color = GreyColor, fontFamily = NunitoFontFamily)
+            Text(text = "Text size ", fontSize = 12.sp, color = GreyColor, fontFamily = NunitoFontFamily)
+            Text(text = "${fontSizePx.toInt()}px", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = com.urdufonts.app.ui.theme.DarkGreen, fontFamily = NunitoFontFamily)
             Spacer(modifier = Modifier.width(8.dp))
             CustomSlider(
                 value = fontSizePx,
@@ -1119,8 +1149,9 @@ private fun InfoSection(detail: FontItem, modifier: Modifier = Modifier) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(GreyColor.copy(alpha = 0.05f))
+                .clip(RoundedCornerShape(16.dp))
+                .background(Color.White)
+                .border(1.dp, com.urdufonts.app.ui.theme.LineColor, RoundedCornerShape(16.dp))
                 .padding(vertical = 4.dp)
         ) {
             Column {
@@ -1159,7 +1190,7 @@ private fun InfoRow(
     iconRes: DrawableResource,
     label: String,
     value: String,
-    valueColor: Color = DarkGreen,
+    valueColor: Color = HeadingBlackColor,
     valueFontWeight: FontWeight = FontWeight.Normal,
     modifier: Modifier = Modifier
 ) {
@@ -1174,12 +1205,6 @@ private fun InfoRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Image(
-                painter = painterResource(iconRes),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(GreyColor.copy(alpha = 0.5f)),
-                modifier = Modifier.size(18.dp)
-            )
             Text(text = label, fontSize = 14.sp, color = GreyColor, fontFamily = NunitoFontFamily)
         }
         Text(

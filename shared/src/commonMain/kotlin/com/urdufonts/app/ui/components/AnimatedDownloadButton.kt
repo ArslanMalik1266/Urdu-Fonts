@@ -58,7 +58,7 @@ fun AnimatedDownloadButton(
     val screenWidth = com.urdufonts.app.ui.util.screenWidthDp()
 
     // Width responds to scroll even while downloading
-    val targetWidth = if (isWideButton) 280.dp else 56.dp
+    val targetWidth = if (isWideButton) (screenWidth - 32.dp) else 56.dp
     val width by animateDpAsState(
         targetValue = targetWidth,
         animationSpec = tween(durationMillis = 400),
@@ -82,8 +82,8 @@ fun AnimatedDownloadButton(
     // Track background remains Grey during downloads for both shapes
     val baseColor = when (downloadState) {
         DownloadState.DOWNLOADING -> Color(0xFFEEEEEE)
-        DownloadState.DOWNLOADED -> AppColor
-        DownloadState.IDLE -> AppColor
+        DownloadState.DOWNLOADED -> com.urdufonts.app.ui.theme.DarkGreen
+        DownloadState.IDLE -> com.urdufonts.app.ui.theme.DarkGreen
     }
 
     val animatedColor by animateColorAsState(
@@ -166,7 +166,7 @@ fun AnimatedDownloadButton(
                     )
                     if (showText) {
                         Text(
-                            text = "Download",
+                            text = "Download font",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Color.White,
@@ -183,7 +183,7 @@ fun AnimatedDownloadButton(
                 modifier = Modifier
                     .matchParentSize() // Matches the parent bounds exactly
                     .clip(ProgressClipShape(animatedProgress)) // Clips drawing bounds dynamically
-                    .background(AppColor),
+                    .background(com.urdufonts.app.ui.theme.DarkGreen),
                 contentAlignment = Alignment.Center
             ) {
                 Row(

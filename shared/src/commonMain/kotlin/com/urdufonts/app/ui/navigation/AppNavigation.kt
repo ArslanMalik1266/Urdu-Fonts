@@ -57,6 +57,7 @@ private val bottomBarRoutes = setOf(
     Screen.Home.route,
     Screen.styles.route,
     Screen.categories.route,
+    Screen.Settings.route,
 )
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)

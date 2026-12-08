@@ -66,17 +66,19 @@ fun CategoryItemCard(
                 onClick()
             }
             // Figma drop shadow + 2 inner shadows + white border, pre-rendered once and shared by all cards
-            .bakedFigmaCardBackground(CardCornerShape)
-            .padding(horizontal = 12.dp, vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically)
+            .clip(CardCornerShape)
+            .background(androidx.compose.ui.graphics.Color.White)
+            .border(1.dp, com.urdufonts.app.ui.theme.LineColor, CardCornerShape)
+            .padding(horizontal = 12.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = category.title,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.SemiBold,                  // Slightly thicker to match design
-            color = HeadingBlackColor.copy(alpha = 0.8f), // High contrast charcoal text
-            textAlign = TextAlign.Center,
+            text = category.title.replaceFirstChar { it.uppercase() },
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            color = HeadingBlackColor,
+            textAlign = TextAlign.Start,
             fontFamily = NunitoFontFamily,
             lineHeight = 20.sp,
             maxLines = 1,
@@ -89,6 +91,7 @@ fun CategoryItemCard(
         }
 
         Box(
+            modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
             contentAlignment = Alignment.Center
         ) {
             // Main Layer (Green tinted)
@@ -97,9 +100,9 @@ fun CategoryItemCard(
                 contentDescription = category.title,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
-                    .height(44.dp)
+                    .height(48.dp)
                     .padding(horizontal = 4.dp),
-                colorFilter = ColorFilter.tint(AppColor)
+                colorFilter = ColorFilter.tint(com.urdufonts.app.ui.theme.DarkGreen)
             )
         }
     }

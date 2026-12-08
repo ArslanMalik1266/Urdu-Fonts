@@ -1,7 +1,10 @@
 package com.urdufonts.app.ui.onboarding
 
+import com.urdufonts.app.resources.*
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
@@ -45,31 +48,46 @@ fun OnboardingScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    0f to com.urdufonts.app.ui.theme.HeaderWash, 0.6f to Color.White
+                )
+            )
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
-        // ── 1. Top Bar with Skip Button at Top Right ─────────────────────────
-        Box(
+        // ── 1. Top Bar: wordmark + Skip pill ────────────────────────────────
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp),
-            contentAlignment = Alignment.CenterEnd
+                .height(56.dp)
+                .padding(horizontal = 20.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .addPressEffect { viewModel.onSkipClicked(onNavigateToHome) }
-                    .clip(RoundedCornerShape(14.dp))
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "Skip",
-                    color = GreyColor,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
-                    fontFamily = NunitoFontFamily
-                )
+            androidx.compose.foundation.Image(
+                painter = org.jetbrains.compose.resources.painterResource(com.urdufonts.app.resources.Res.drawable.home_logo),
+                contentDescription = "Urdu Fonts",
+                modifier = Modifier.height(28.dp)
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            if (pagerState.currentPage < pages.size - 1) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color.White)
+                        .border(1.dp, com.urdufonts.app.ui.theme.LineColor, RoundedCornerShape(12.dp))
+                        .addPressEffect { viewModel.onSkipClicked(onNavigateToHome) }
+                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "Skip",
+                        color = GreyColor,
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 13.sp,
+                        fontFamily = NunitoFontFamily
+                    )
+                }
             }
         }
 
@@ -83,15 +101,10 @@ fun OnboardingScreen(
             val pageOffset = (pagerState.currentPage - position) + pagerState.currentPageOffsetFraction
             OnboardingItem(
                 page = pages[position],
-                pageOffset = pageOffset
+                pageOffset = pageOffset,
+                header = { CustomPageIndicator(pageCount = pages.size, currentPage = position) }
             )
         }
-
-        // ── 3. Page Indicator (positioned close to Subtitle) ─────────────────
-        CustomPageIndicator(
-            pageCount = pages.size,
-            currentPage = pagerState.currentPage
-        )
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -119,12 +132,12 @@ fun OnboardingScreen(
                         }
                     }
                 }
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(26.dp))
                 .background(DarkGreen),
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = if (pagerState.currentPage == pages.size - 1) "Get Started" else "Continue",
+                text = if (pagerState.currentPage == pages.size - 1) "Get started" else "Continue",
                 color = Color.White,
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,

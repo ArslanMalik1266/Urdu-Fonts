@@ -51,6 +51,21 @@ class IapApi(private val client: HttpClient) {
         client.post("auth/logout") { header("Authorization", auth); expectSuccess = false }
     }
 
+    // ── Account deletion ───────────────────────────────────────────────────
+    /** Member token only (never the app token). Recoverable mode starts the backend's grace period. */
+    suspend fun deleteAccount(auth: String, body: AccountDeletionRequest): AccountDeletionResultDto =
+        client.delete("me/account") { header("Authorization", auth); json(body) }.body()
+
+    suspend fun deletionStatus(auth: String): DeletionStatusDto =
+        client.get("me/account/deletion-status") { header("Authorization", auth) }.body()
+
+    suspend fun revokeDeletion(auth: String, body: RevokeDeletionRequest): Unit =
+        client.post("me/account/revoke-deletion") { header("Authorization", auth); json(body) }.body()
+
+    /** The backend's current list of deletion reasons, so the choices stay in step with the dashboard. */
+    suspend fun reasons(auth: String): ReasonOptionsDto =
+        client.get("app/reasons") { header("Authorization", auth) }.body()
+
     suspend fun initGuest(auth: String, deviceSecret: String?, body: GuestInitRequest): GuestInitResponse =
         client.post("me/init") {
             header("Authorization", auth)

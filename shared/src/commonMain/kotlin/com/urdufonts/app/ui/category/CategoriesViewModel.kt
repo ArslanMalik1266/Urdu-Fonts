@@ -31,7 +31,7 @@ class CategoriesViewModel(
             getCategoriesUseCase()
                 .onSuccess { allCategories ->
                     // Only tiles that lead to at least one free font (premium-only ones would open empty)
-                    val categories = keepWithFreeFonts(allCategories) { it.slug }
+                    val categories = keepWithFreeFonts(allCategories) { it.slug }.sortedBy { it.title.lowercase() }
                     // Preload the first screenful (8) of visible category thumbnail SVGs atomically
                     val initialUrls = categories.take(8).mapNotNull { it.thumbnailUrl }
                     if (initialUrls.isNotEmpty()) {

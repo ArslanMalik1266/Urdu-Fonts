@@ -115,7 +115,7 @@ fun SubscriptionBottomSheet(
                         .width(40.dp)
                         .height(4.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFFD1D5DB))
+                        .background(Color(0xFFEDEDED))
                 )
 
                 if (!uiState.isLoading && uiState.options.isEmpty()) {
@@ -130,7 +130,7 @@ fun SubscriptionBottomSheet(
                         lineHeight = 28.sp,
                         fontWeight = FontWeight.Bold,
                         fontFamily = NunitoFontFamily,
-                        color = Color(0xFF0F4C2A)
+                        color = Color(0xFF006D2C)
                     )
 
                     Spacer(modifier = Modifier.height(Dimens.space4))

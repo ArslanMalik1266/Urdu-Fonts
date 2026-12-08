@@ -48,7 +48,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun OnboardingItem(
     page: OnboardingPage,
-    pageOffset: Float = 0f
+    pageOffset: Float = 0f,
+    header: @Composable () -> Unit = {}
 ) {
     val absOffset = abs(pageOffset).coerceIn(0f, 1f)
     val density = LocalDensity.current
@@ -322,28 +323,30 @@ fun OnboardingItem(
                     scaleX = textScale
                     scaleY = textScale
                 },
-            horizontalAlignment = Alignment.CenterHorizontally,
+            horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.Top
         ) {
+            header()
+            Spacer(modifier = Modifier.height(12.dp))
             Text(
                 text = page.title,
                 fontSize = 28.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = HeadingBlackColor,
-                lineHeight = 30.sp,
-                textAlign = TextAlign.Center,
+                lineHeight = 34.sp,
+                textAlign = TextAlign.Start,
                 fontFamily = NunitoFontFamily
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = page.subtitle,
-                textAlign = TextAlign.Center,
-                fontSize = 16.sp,
+                textAlign = TextAlign.Start,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.Normal,
                 color = GreyColor,
-                lineHeight = 18.sp,
+                lineHeight = 22.sp,
                 fontFamily = NunitoFontFamily,
-                modifier = Modifier.padding(horizontal = 12.dp)
+                modifier = Modifier
             )
         }
     }

@@ -1,22 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Hugeicons (MIT), converted from @hugeicons/core-free-icons -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="12dp"
-    android:height="14dp"
-    android:viewportWidth="12"
-    android:viewportHeight="14">
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
     <path
-        android:strokeColor="#FF848484"
-        android:strokeWidth="0.8"
+        android:pathData="M14 19L11.1069 10.7479C9.76348 6.91597 9.09177 5 8 5C6.90823 5 6.23652 6.91597 4.89309 10.7479L2 19M4.5 12H11.5"
+        android:strokeColor="#FF1F1F1F"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
-        android:pathData="M0.42 10.7h8.43c1.04 0 1.87-0.84 1.87-1.87V2.27c0-1.03-0.83-1.87-1.87-1.87H2.3c-1.04 0-1.88 0.84-1.88 1.87v8.43Zm0 0v0.47c0 1.03 0.84 1.87 1.88 1.87h8.42"/>
+        android:strokeLineJoin="round"/>
     <path
-        android:strokeColor="#FF848484"
-        android:strokeWidth="0.8"
+        android:pathData="M21.9692 13.9392V18.4392M21.9692 13.9392C22.0164 13.1161 22.0182 12.4891 21.9194 11.9773C21.6864 10.7709 20.4258 10.0439 19.206 9.89599C18.0385 9.75447 17.1015 10.055 16.1535 11.4363M21.9692 13.9392L19.1256 13.9392C18.6887 13.9392 18.2481 13.9603 17.8272 14.0773C15.2545 14.7925 15.4431 18.4003 18.0233 18.845C18.3099 18.8944 18.6025 18.9156 18.8927 18.9026C19.5703 18.8724 20.1955 18.545 20.7321 18.1301C21.3605 17.644 21.9692 16.9655 21.9692 15.9392V13.9392Z"
+        android:strokeColor="#FF1F1F1F"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
-        android:pathData="M10.72 13.04H8.88m0 0H2.15c-0.96 0-1.74-0.77-1.75-1.72 0-0.34 0.27-0.62 0.61-0.62h7.8m0.07 2.34L8.85 10.7"/>
-    <path
-        android:strokeColor="#FF848484"
-        android:strokeWidth="0.8"
-        android:strokeLineCap="round"
-        android:pathData="M3.23 7.9L4.3 5.74m3.61 2.14L6.84 5.75m0 0L5.57 3.2 4.3 5.75m2.54 0H4.3"/>
+        android:strokeLineJoin="round"/>
 </vector>

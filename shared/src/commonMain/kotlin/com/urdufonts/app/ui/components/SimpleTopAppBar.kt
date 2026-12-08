@@ -26,6 +26,8 @@ fun SimpleTopAppBar(
     onCartClick: () -> Unit = {},
     onSubscriptionClick: (() -> Unit)? = null,
     showSubscriptionIcon: Boolean = true,
+    onSearchClick: (() -> Unit)? = null,
+    onCloseClick: (() -> Unit)? = null,
     containerColor: Color = Color.Transparent
 ) {
     TopAppBar(
@@ -35,7 +37,8 @@ fun SimpleTopAppBar(
         ),
         navigationIcon = {
             if (onBackClick != null) {
-                Box(modifier = Modifier.padding(end = 8.dp)) {
+                // Same 16dp edge inset as the Home bar's right-hand icons
+                Box(modifier = Modifier.padding(start = 8.dp, end = 8.dp)) {
                     TopBarButton(
                         iconRes = Res.drawable.ic_back,
                         onClick = onBackClick,
@@ -49,18 +52,37 @@ fun SimpleTopAppBar(
                 text = title,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = HeadingBlackColor.copy(0.8f),
+                color = HeadingBlackColor,
                 fontFamily = NunitoFontFamily
             )
         },
         actions = {
-            if (showSubscriptionIcon && onSubscriptionClick != null) {
-                Box(modifier = Modifier.padding(end = 8.dp)) {
+            // Home bar layout: 10dp between icons, 8dp to the bar's end (16dp from the screen edge)
+            androidx.compose.foundation.layout.Row(
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),
+                modifier = Modifier.padding(end = 8.dp)
+            ) {
+                if (onSearchClick != null) {
                     TopBarButton(
-                        iconRes = Res.drawable.ic_diamond,
+                        iconRes = Res.drawable.ic_search,
+                        onClick = onSearchClick,
+                        contentDescription = "Search"
+                    )
+                }
+                if (showSubscriptionIcon && onSubscriptionClick != null) {
+                    TopBarButton(
+                        iconRes = Res.drawable.ic_crown,
                         onClick = onSubscriptionClick,
                         contentDescription = "Subscription",
                         tint = AppColor
+                    )
+                }
+                if (onCloseClick != null) {
+                    TopBarButton(
+                        iconRes = Res.drawable.ic_close,
+                        onClick = onCloseClick,
+                        contentDescription = "Close"
                     )
                 }
             }

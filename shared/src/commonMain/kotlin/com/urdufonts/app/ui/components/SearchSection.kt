@@ -1,5 +1,7 @@
 package com.urdufonts.app.ui.components
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
 import com.urdufonts.app.resources.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -48,12 +50,12 @@ fun CustomSearchBar(
     onDone: () -> Unit = {}
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val borderColor = if (isFocused) AppColor.copy(alpha = 0.3f) else GreyColor.copy(alpha = 0.2f)
+    val borderColor = if (isFocused) AppColor.copy(alpha = 0.3f) else com.urdufonts.app.ui.theme.LineColor
 
     val rowModifier = if (readOnly && onClick != null) {
         modifier
             .fillMaxWidth()
-            .height(44.dp)
+            .height(48.dp)
             .softShadow(
                 shadowColor = HeadingBlackColor.copy(0.02f),
                 offsetY = (0).dp,
@@ -62,7 +64,7 @@ fun CustomSearchBar(
             )
             .clip(CircleShape)
             .background(Color.White)
-            .border(0.5.dp, borderColor, CircleShape)
+            .border(1.dp, borderColor, CircleShape)
             // Plain tap, no press/scale effect on the search bar
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
@@ -73,7 +75,7 @@ fun CustomSearchBar(
     } else {
         modifier
             .fillMaxWidth()
-            .height(44.dp)
+            .height(48.dp)
             .softShadow(
                 shadowColor = HeadingBlackColor.copy(0.02f),
                 offsetY = (0).dp,
@@ -82,7 +84,7 @@ fun CustomSearchBar(
             )
             .clip(CircleShape)
             .background(Color.White)
-            .border(0.5.dp, borderColor, CircleShape)
+            .border(1.dp, borderColor, CircleShape)
             .padding(horizontal = 14.dp)
     }
 
@@ -90,6 +92,13 @@ fun CustomSearchBar(
         modifier = rowModifier,
         verticalAlignment = Alignment.CenterVertically
     ) {
+        Icon(
+            painter = painterResource(Res.drawable.ic_search),
+            contentDescription = null,
+            tint = GreyColor,
+            modifier = Modifier.size(18.dp)
+        )
+        Spacer(modifier = Modifier.width(10.dp))
         if (readOnly) {
             Text(
                 text = if (query.isEmpty()) placeholderText else query,
@@ -130,20 +139,12 @@ fun CustomSearchBar(
             Icon(
                 painter = painterResource(Res.drawable.ic_close),
                 contentDescription = "Clear text",
-                tint = GreyColor.copy(alpha = 0.4f),
+                tint = GreyColor,
                 modifier = Modifier
-                    .size(18.dp)
-                    .scale(0.8f)
+                    .size(22.dp)
                     .addPressEffect {
                         onQueryChange("")
                     }
-            )
-        } else {
-            Icon(
-                painter = painterResource(Res.drawable.ic_search),
-                contentDescription = "Search Icon",
-                tint = GreyColor.copy(alpha = 0.4f),
-                modifier = Modifier.size(18.dp)
             )
         }
     }
