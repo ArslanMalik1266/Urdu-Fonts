@@ -51,7 +51,9 @@ fun MyBottomNavigationBar(
                 com.urdufonts.app.ui.util.PerfDiagnostics.logTabTap(selectedItem.screen.route)
                 com.urdufonts.app.ui.util.PerfDiagnostics.logNavStart(selectedItem.screen.route)
                 navController.navigate(selectedItem.screen.route) {
-                    popUpTo(navController.graph.findStartDestination().id) {
+                    // The graph starts at Splash, which is removed once Home opens; popping to it found nothing, so
+                    // every tab tap stacked a fresh screen + ViewModel (skeleton again). Home is the real root.
+                    popUpTo(Screen.Home.route) {
                         saveState = true
                     }
                     launchSingleTop = true
