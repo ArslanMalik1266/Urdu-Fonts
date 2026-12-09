@@ -116,7 +116,7 @@ fun UrduCanvasPromoCard(
                     .addPressEffect { onOpenApp() }
                     .clip(buttonShape)
                     .background(androidx.compose.ui.graphics.Color.White)
-                    .border(BorderStroke(1.dp, com.urdufonts.app.ui.theme.DarkGreen), buttonShape)
+                    .border(BorderStroke(1.dp, androidx.compose.ui.graphics.Color(0xFF00642B).copy(alpha = 0.35f)), buttonShape)
                     .height(34.dp)
                     .padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center

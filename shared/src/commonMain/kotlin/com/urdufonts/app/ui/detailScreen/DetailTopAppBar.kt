@@ -50,7 +50,7 @@ fun DetailTopAppBar(
         actions = {
             Box(modifier = Modifier.padding(end = 8.dp)) {
                 TopBarButton(
-                    iconRes = Res.drawable.ic_share,
+                    iconRes = Res.drawable.ic_upload,
                     onClick = { onShareClick() },
                     contentDescription = "Share"
                 )

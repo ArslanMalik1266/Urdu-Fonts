@@ -73,7 +73,7 @@ fun NewTicketScreen(onBack: () -> Unit, onCreated: (ticketId: Int) -> Unit, view
                 modifier = Modifier.navigationBarsPadding().padding(Dimens.Space16).fillMaxWidth(),
             )
         },
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent, // the page wash (SupportTheme) shows through
     ) { innerPadding ->
         Column(
             verticalArrangement = Arrangement.spacedBy(Dimens.Space16),

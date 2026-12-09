@@ -30,7 +30,7 @@ fun BlurOverlay(modifier: Modifier) {
                 // Its own layer, so the fade only cuts the wash and not the white page under it
                 .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
         ) {
-            drawRect(Brush.horizontalGradient(listOf(HeaderWash, CreamWash)))
+            drawRect(Brush.horizontalGradient(listOf(HeaderWash.copy(alpha = 0.7f), CreamWash /* full strength: at 70% its yellow washes out to white and the wash reads green */)))
             // Keep the wash at the top, fade it out further down
             drawRect(
                 Brush.verticalGradient(
@@ -48,7 +48,7 @@ fun BlurOverlay(modifier: Modifier) {
 fun Modifier.headerWash(): Modifier = this.drawBehind {
     drawRect(Color.White)
     val h = 175.dp.toPx()
-    drawRect(Brush.horizontalGradient(listOf(HeaderWash, CreamWash)), size = androidx.compose.ui.geometry.Size(size.width, h))
+    drawRect(Brush.horizontalGradient(listOf(HeaderWash.copy(alpha = 0.7f), CreamWash /* full strength: at 70% its yellow washes out to white and the wash reads green */)), size = androidx.compose.ui.geometry.Size(size.width, h))
     drawRect(
         Brush.verticalGradient(0f to Color.Transparent, 101.dp.toPx() / h to Color.Transparent, 1f to Color.White, endY = h),
         size = androidx.compose.ui.geometry.Size(size.width, h)

@@ -3,6 +3,7 @@ package com.urdufonts.app.ui.navigation
 import androidx.savedstate.read
 import com.urdufonts.app.ui.platform.ExternalNavigator
 import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -101,7 +102,15 @@ fun AppNavigation() {
     }
 
     Box(modifier = Modifier.fillMaxSize().background(Color.White)) {
-        BlurOverlay(modifier = Modifier.fillMaxSize())
+        // Home draws its own (taller) wash, so the shared one fades out there. It fades over the same 250ms as the
+        // screen change, so the two washes cross-fade instead of the top going blank for a moment.
+        val sharedWashAlpha by androidx.compose.animation.core.animateFloatAsState(
+            targetValue = if (currentRoute == Screen.Home.route) 0f else 1f,
+            animationSpec = tween(250),
+            label = "shared_wash"
+        )
+        BlurOverlay(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = sharedWashAlpha })
+
         BaseScreen(
             bottomBarVisible = showBottomBar,
             bottomBar = {

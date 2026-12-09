@@ -5,6 +5,7 @@ import com.urdufonts.app.resources.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -346,7 +347,7 @@ fun SplashScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(
-                androidx.compose.ui.graphics.Brush.verticalGradient(
+                androidx.compose.ui.graphics.Brush.horizontalGradient(
                     listOf(com.urdufonts.app.ui.theme.HeaderWash, com.urdufonts.app.ui.theme.CreamWash)
                 )
             )
@@ -359,7 +360,7 @@ fun SplashScreen(
         ) {
             Box(
                 modifier = Modifier
-                    .size(96.dp)
+                    .size(112.dp)
                     .graphicsLayer {
                         translationY = logoOffsetY.toPx()
                         scaleX = logoScale
@@ -380,7 +381,7 @@ fun SplashScreen(
                 Image(
                     painter = painterResource(Res.drawable.urdu_icon_splash),
                     contentDescription = "Urdu Fonts Logo",
-                    modifier = Modifier.size(72.dp).padding(4.dp)
+                    modifier = Modifier.size(84.dp).padding(4.dp)
                 )
             }
 
@@ -396,7 +397,8 @@ fun SplashScreen(
                 Image(
                     painter = painterResource(Res.drawable.home_logo),
                     contentDescription = "Urdu Fonts",
-                    modifier = Modifier.height(48.dp)
+                    // Sized by width with the vector's own 95:40 shape, so no empty space is left above or below it
+                    modifier = Modifier.width(140.dp).aspectRatio(95f / 40f)
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
@@ -422,7 +424,7 @@ fun SplashScreen(
             )
             Box(
                 modifier = Modifier
-                    .width(120.dp)
+                    .width(160.dp)
                     .height(3.dp)
                     .clip(RoundedCornerShape(2.dp))
                     .background(com.urdufonts.app.ui.theme.Mint)

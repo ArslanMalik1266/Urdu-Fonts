@@ -50,8 +50,8 @@ fun CustomSearchBar(
     onDone: () -> Unit = {}
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val borderColor = if (isFocused) com.urdufonts.app.ui.theme.DarkGreen else com.urdufonts.app.ui.theme.LineColor
-    val borderWidth = if (isFocused) 1.5.dp else 1.dp
+    val borderColor = if (isFocused) Color(0xFF00642B).copy(alpha = 0.35f) else com.urdufonts.app.ui.theme.LineColor
+    val borderWidth = 1.dp
 
     val rowModifier = if (readOnly && onClick != null) {
         modifier

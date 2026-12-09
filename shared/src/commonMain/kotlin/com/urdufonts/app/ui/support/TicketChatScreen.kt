@@ -128,7 +128,7 @@ fun TicketChatScreen(ticketId: Int, onBack: () -> Unit) {
                 }
             }
         },
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent, // the page wash (SupportTheme) shows through
     ) { innerPadding ->
         Box(
             modifier = Modifier

@@ -25,7 +25,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.urdufonts.app.ui.util.ShimmerBox
-import com.urdufonts.app.ui.util.springOverscroll
+import androidx.compose.ui.draw.drawBehind
 
 @Composable
 fun FontDetailSkeleton(
@@ -40,10 +40,11 @@ fun FontDetailSkeleton(
         modifier = modifier
             .fillMaxSize()
             .padding(innerPadding)
-            .background(Color.White)
+            .drawBehind { drawRect(Color.White) }
     ) {
-        // Tab Row acts as a solid visual anchor (navigation outline remains visible)
+        // Same header as the loaded screen: the wash fades out at the bottom of the tabs
         DetailTabRow(
+            modifier = Modifier.fadingHeaderWash(),
             selectedTab = selectedTab,
             onTabSelected = onTabSelected
         )
@@ -52,7 +53,6 @@ fun FontDetailSkeleton(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .springOverscroll()
                     .verticalScroll(scrollState)
                     .padding(horizontal = 16.dp)
             ) {

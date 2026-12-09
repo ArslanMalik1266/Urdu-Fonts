@@ -25,10 +25,11 @@ import androidx.compose.ui.graphics.drawscope.translate
 
 private const val DESIGN_TO_DP = 360f / 390f
 
-// Pure white (the design's off-white looked too grey on the phone); only the pattern stays
-private val CardFill = Color.White
+// Design: a faint off-white, #FDFDFC at the top to #F8F8F5 at the bottom
+private val CardFillTop = Color(0xFFFDFDFC).copy(alpha = 0.7f)
+private val CardFillBottom = Color(0xFFF8F8F5).copy(alpha = 0.7f)
 
-private val PatternInk = Color(0xFF7C7566).copy(alpha = 0.08f)
+private val PatternInk = Color(0xFF7C7566).copy(alpha = 0.12f)
 
 /** One variant: tile offset (design px) and the fade oval (centre and radii as parts of the card). */
 private class PatternVariant(
@@ -70,7 +71,8 @@ private fun tilePath(k: Float) = Path().apply {
 /** Fills the card like the design: soft off-white plus the faint star pattern; [index] picks the variant. */
 fun Modifier.cardPattern(index: Int): Modifier = this.drawWithCache {
     val v = Variants[((index % 3) + 3) % 3]
-    val tile = 132f * DESIGN_TO_DP * density            // px
+    // Matched to the design by zooming both: its rosette is about 1.5x the old 132px tile
+    val tile = 200f * DESIGN_TO_DP * density            // px
     val k = tile / 80f
     val path = tilePath(k)
     val stroke = Stroke(width = 0.5f * k)
@@ -82,7 +84,7 @@ fun Modifier.cardPattern(index: Int): Modifier = this.drawWithCache {
     // A circle of radius ry, stretched sideways to rx: the CSS ellipse, fully opaque at the centre, clear at its edge
     val fade = Brush.radialGradient(listOf(Color.Black, Color.Transparent), center = centre, radius = ry)
     onDrawBehind {
-        drawRect(CardFill)
+        drawRect(Brush.verticalGradient(listOf(CardFillTop, CardFillBottom)))
         drawIntoCanvas { it.saveLayer(Rect(Offset.Zero, size), Paint()) }
         clipRect {
             var y = startY

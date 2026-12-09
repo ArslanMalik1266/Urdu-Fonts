@@ -51,6 +51,7 @@ class HomeViewModel(
                 _drawerUiState.update {
                     it.copy(
                         isLoggedIn = session != null,
+                        sessionLoaded = true,
                         userName = session?.name,
                         userSubtitle = session?.email ?: "Access premium Urdu fonts",
                         profileImageUrl = session?.avatar

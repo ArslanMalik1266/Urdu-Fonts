@@ -4,6 +4,8 @@ import com.urdufonts.app.domain.models.MoreAppItem
 
 data class DrawerUiState(
     val isLoggedIn: Boolean = false,
+    // False until the session has been read once, so screens don't flash the logged-out state first
+    val sessionLoaded: Boolean = false,
     val userName: String? = null,
     val userSubtitle: String = "Access premium Urdu fonts",
     val profileImageUrl: String? = null,

@@ -20,7 +20,7 @@ data class FontDetailUiState(
     val fontDetail: FontItem? = null,
     val selectedTab: DetailTab = DetailTab.FONT,
     // Preview controls — visual scaffolding only for now, not yet wired to live render
-    val previewFontSizePx: Float = 20f,
+    val previewFontSizePx: Float = 24f,
     val isBoldEnabled: Boolean = false,
     val isUnderlineEnabled: Boolean = false,
     val downloadState: DownloadState = DownloadState.IDLE,

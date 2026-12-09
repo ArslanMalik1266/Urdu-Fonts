@@ -57,7 +57,7 @@ fun SearchTabRow(
                 modifier = Modifier
                     .clip(shape)
                     .background(if (isSelected) com.urdufonts.app.ui.theme.Mint else Color.White)
-                    .border(1.dp, if (isSelected) com.urdufonts.app.ui.theme.AppColor else com.urdufonts.app.ui.theme.LineColor, shape)
+                    .border(1.dp, if (isSelected) androidx.compose.ui.graphics.Color(0xFF00642B).copy(alpha = 0.35f) else com.urdufonts.app.ui.theme.LineColor, shape)
                     .clickable { onTabSelected(index) }
                     .padding(horizontal = 14.dp, vertical = 7.dp)
             ) {

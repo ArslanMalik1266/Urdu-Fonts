@@ -1,5 +1,6 @@
 package com.urdufonts.app.ui.onboarding
 
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -55,11 +56,24 @@ fun OnboardingScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0f to com.urdufonts.app.ui.theme.HeaderWash, 0.6f to Color.White
+            // Design: mint on the left to cream on the right (same 60% wash as the other screens),
+            // solid over the illustration, then fading to white just above the text
+            .drawBehind {
+                drawRect(Color.White)
+                drawRect(
+                    androidx.compose.ui.graphics.Brush.horizontalGradient(
+                        listOf(
+                            com.urdufonts.app.ui.theme.HeaderWash.copy(alpha = 0.7f),
+                            com.urdufonts.app.ui.theme.CreamWash /* full strength: at 70% its yellow washes out to white and the wash reads green */
+                        )
+                    )
                 )
-            )
+                drawRect(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        0f to Color.Transparent, 0.45f to Color.Transparent, 0.62f to Color.White
+                    )
+                )
+            }
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {

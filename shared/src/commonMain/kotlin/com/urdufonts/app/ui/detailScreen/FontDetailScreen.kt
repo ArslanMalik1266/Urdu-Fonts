@@ -63,6 +63,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
@@ -120,6 +121,7 @@ import androidx.compose.ui.text.withStyle
 import com.urdufonts.app.ads.BannerAdSlot
 import com.urdufonts.app.ui.theme.NunitoFontFamily
 import com.urdufonts.app.ui.theme.YellowColor
+import com.urdufonts.app.ui.util.softShadow
 import com.urdufonts.app.ui.util.springOverscroll
 import kotlinx.coroutines.flow.collectLatest
 
@@ -262,7 +264,7 @@ fun FontDetailScreen(
         containerColor = Color.White,
         topBar = {
             DetailTopAppBar(
-                modifier = Modifier.background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.urdufonts.app.ui.theme.HeaderWash, com.urdufonts.app.ui.theme.CreamWash))),
+                modifier = Modifier.background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.urdufonts.app.ui.theme.HeaderWash.copy(alpha = 0.7f), com.urdufonts.app.ui.theme.CreamWash /* full strength: at 70% its yellow washes out to white and the wash reads green */))),
                 title = uiState.fontDetail?.name ?: "",
                 onBackClick = onBackClick,
                 onShareClick = {
@@ -285,27 +287,26 @@ fun FontDetailScreen(
                 val title = parts.getOrNull(0) ?: data.visuals.message
                 val folderPath = parts.getOrNull(1)
 
-                androidx.compose.material3.Snackbar(
-                    modifier = Modifier.padding(16.dp),
-                    containerColor = Color.White, // Rich dark theme background
-                    contentColor = HeadingBlackColor,
-                    shape = RoundedCornerShape(12.dp),
-                    action = {
-                        Text(
-                            text = "OK",
-                            color = AppColor, // App Green Theme Action
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp,
-                            fontFamily = NunitoFontFamily,
-                            modifier = Modifier
-                                .clickable { data.dismiss() }
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                // A plain white card with a soft, diffused shadow (Material's Snackbar always draws a hard
+                // elevation shadow, so it isn't used here)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .fillMaxWidth()
+                        .softShadow(
+                            shadowColor = HeadingBlackColor.copy(alpha = 0.08f),
+                            borderRadius = 12.dp,
+                            blurValue = 20.dp,
+                            offsetY = 4.dp
                         )
-                    }
+                        .background(Color.White, RoundedCornerShape(12.dp))
+                        .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 12.dp)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.weight(1f)
                     ) {
                         Box(
                             modifier = Modifier
@@ -341,6 +342,16 @@ fun FontDetailScreen(
                             }
                         }
                     }
+                    Text(
+                        text = "OK",
+                        color = AppColor,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                        fontFamily = NunitoFontFamily,
+                        modifier = Modifier
+                            .clickable { data.dismiss() }
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
                 }
             }
         },
@@ -496,7 +507,7 @@ private fun FontDetailContent(
             .background(Color.White)
     ) {
         DetailTabRow(
-            modifier = Modifier.background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.urdufonts.app.ui.theme.HeaderWash, com.urdufonts.app.ui.theme.CreamWash))),
+            modifier = Modifier.fadingHeaderWash(),
             selectedTab = activeTab,
             onTabSelected = { tab ->
                 onTabSelected(tab)
@@ -522,7 +533,6 @@ private fun FontDetailContent(
                     .fillMaxSize()
                         // Keeps the content above the keyboard while the user types the preview text
                     .imePadding()
-                .springOverscroll()
                     .verticalScroll(scrollState)
             ) {
             // ── FONT section ─────────────────────────────────────────
@@ -532,7 +542,7 @@ private fun FontDetailContent(
                     // Design: green-to-cream from left to right, rounded at the bottom
                     .background(
                         androidx.compose.ui.graphics.Brush.horizontalGradient(
-                            listOf(com.urdufonts.app.ui.theme.HeaderWash, com.urdufonts.app.ui.theme.CreamWash)
+                            listOf(com.urdufonts.app.ui.theme.HeaderWash.copy(alpha = 0.7f), com.urdufonts.app.ui.theme.CreamWash /* full strength: at 70% its yellow washes out to white and the wash reads green */)
                         ),
                         RoundedCornerShape(bottomStart = 22.dp, bottomEnd = 22.dp)
                     )
@@ -549,7 +559,7 @@ private fun FontDetailContent(
                     fallbackImageUrl = if (uiState.fontFileUnavailable) detail.featureImageUrl else null,
                     previewText = previewText,
                     // The header specimen is shown large, like the design; the slider still grows it further
-                    fontSizePx = maxOf(uiState.previewFontSizePx, 32f),
+                    fontSizePx = maxOf(uiState.previewFontSizePx, 26f),
                     isBoldEnabled = uiState.isBoldEnabled,
                     isUnderlineEnabled = uiState.isUnderlineEnabled,
                 )
@@ -778,7 +788,6 @@ private fun FontPreviewCard(
             .height(150.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(color = Color.Transparent)
-            .springOverscroll()
             .verticalScroll(cardScrollState)
             .padding(horizontal = 8.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
@@ -1012,22 +1021,20 @@ private fun PreviewControlsSection(
             }
         )
 
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Design: a divider under the text, then "Text size" with B / U on the right,
+        // then the slider between a small and a large letter
+        androidx.compose.material3.HorizontalDivider(color = com.urdufonts.app.ui.theme.LineColor, thickness = 1.dp)
         Spacer(modifier = Modifier.height(12.dp))
 
-        // ── Size slider + bold/underline toggles ─────────────────────
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(text = "Text size ", fontSize = 12.sp, color = GreyColor, fontFamily = NunitoFontFamily)
             Text(text = "${fontSizePx.toInt()}px", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = com.urdufonts.app.ui.theme.DarkGreen, fontFamily = NunitoFontFamily)
-            Spacer(modifier = Modifier.width(8.dp))
-            CustomSlider(
-                value = fontSizePx,
-                onValueChange = onFontSizeChange,
-                modifier = Modifier.weight(1f)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.weight(1f))
             StyleToggleIcon(
                 iconRes = Res.drawable.ic_bold,
                 isActive = isBoldEnabled,
@@ -1039,6 +1046,23 @@ private fun PreviewControlsSection(
                 isActive = isUnderlineEnabled,
                 onClick = onUnderlineToggle
             )
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "اب", fontSize = 12.sp, color = GreyColor)
+            Spacer(modifier = Modifier.width(12.dp))
+            CustomSlider(
+                value = fontSizePx,
+                onValueChange = onFontSizeChange,
+                modifier = Modifier.weight(1f)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(text = "اب", fontSize = 22.sp, color = GreyColor)
         }
     }
 }
@@ -1052,9 +1076,11 @@ private fun StyleToggleIcon(
 ) {
     Box(
         modifier = modifier
-            .size(32.dp)
+            .size(36.dp)
             .clip(CircleShape)
-            .background(if (isActive) YellowColor.copy(0.8f) else Color.Transparent)
+            // Design: outlined circle buttons; filled soft green while on
+            .background(if (isActive) com.urdufonts.app.ui.theme.Mint else Color.White)
+            .border(1.dp, if (isActive) Color(0xFF00642B).copy(alpha = 0.35f) else com.urdufonts.app.ui.theme.LineColor, CircleShape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -1065,7 +1091,7 @@ private fun StyleToggleIcon(
         Image(
             painter = painterResource(iconRes),
             contentDescription = null,
-            colorFilter = ColorFilter.tint(if (isActive) HeadingBlackColor else GreyColor),
+            colorFilter = ColorFilter.tint(if (isActive) com.urdufonts.app.ui.theme.DarkGreen else HeadingBlackColor),
             modifier = Modifier.size(14.dp)
         )
     }
@@ -1355,4 +1381,25 @@ private fun weightNumber(name: String): Int? {
         "regular" to 400, "normal" to 400, "book" to 400, "medium" to 500, "bold" to 700,
         "black" to 900, "heavy" to 900
     ).firstOrNull { n.contains(it.first) }?.second
+}
+
+/**
+ * Design: the top bar's wash carries on behind the tab row and fades out to almost white at its bottom,
+ * so the font card below starts as its own band instead of merging with the header.
+ */
+internal fun Modifier.fadingHeaderWash(): Modifier = this.drawBehind {
+    drawRect(Color.White)
+    drawRect(
+        androidx.compose.ui.graphics.Brush.horizontalGradient(
+            listOf(
+                com.urdufonts.app.ui.theme.HeaderWash.copy(alpha = 0.7f),
+                com.urdufonts.app.ui.theme.CreamWash /* full strength: at 70% its yellow washes out to white and the wash reads green */
+            )
+        )
+    )
+    drawRect(
+        androidx.compose.ui.graphics.Brush.verticalGradient(
+            0f to Color.Transparent, 1f to Color.White.copy(alpha = 0.85f)
+        )
+    )
 }

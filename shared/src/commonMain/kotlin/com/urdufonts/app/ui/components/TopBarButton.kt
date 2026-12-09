@@ -1,5 +1,6 @@
 package com.urdufonts.app.ui.components
 
+import com.urdufonts.app.resources.*
 import org.jetbrains.compose.resources.DrawableResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -31,9 +32,24 @@ fun TopBarButton(
     contentDescription: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    iconSize: Int = 18,
+    iconSize: Int = 20,
     tint: Color? = null
 ) {
+    // Design: back chevrons are plain, with no white circle or shadow
+    if (iconRes == Res.drawable.ic_back) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = modifier.size(36.dp).addPressEffect(onClick = onClick).semantics { role = Role.Button }
+        ) {
+            Image(
+                painter = painterResource(iconRes),
+                contentDescription = contentDescription,
+                modifier = Modifier.size(22.dp),
+                colorFilter = ColorFilter.tint(tint ?: HeadingBlackColor)
+            )
+        }
+        return
+    }
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier

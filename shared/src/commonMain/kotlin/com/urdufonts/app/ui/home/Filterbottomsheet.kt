@@ -775,6 +775,14 @@ private fun ClassifierPicker(
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // Design: search icon at the start of the field
+            androidx.compose.foundation.Image(
+                painter = org.jetbrains.compose.resources.painterResource(com.urdufonts.app.resources.Res.drawable.ic_search),
+                contentDescription = null,
+                colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(GreyColor),
+                modifier = Modifier.size(18.dp)
+            )
+            Spacer(modifier = Modifier.width(10.dp))
             androidx.compose.foundation.text.BasicTextField(
                 value = query,
                 onValueChange = { query = it },

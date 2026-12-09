@@ -102,7 +102,8 @@ fun StyleItemCard(
                 text = "›",
                 fontSize = 22.sp,
                 color = GreyColor,
-                modifier = Modifier.padding(start = 12.dp)
+                // Design: a clear gap between the sample image and the chevron
+                modifier = Modifier.padding(start = 24.dp)
             )
         }
     }

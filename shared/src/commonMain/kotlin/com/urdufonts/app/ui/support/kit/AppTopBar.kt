@@ -27,7 +27,7 @@ fun AppTopBar(
     onBack: (() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
-    val background = MaterialTheme.colorScheme.background
+    val background = androidx.compose.ui.graphics.Color.Transparent
     TopAppBar(
         title = {
             Column {
@@ -49,7 +49,7 @@ fun AppTopBar(
                 }
             }
         },
-        modifier = modifier,
+        modifier = modifier, // transparent: the page wash from SupportTheme shows behind it
         navigationIcon = {
             if (onBack != null) {
                 AppIconButton(

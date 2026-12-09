@@ -11,7 +11,7 @@ val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
 
-val AppColor = Color(0xFF18A73E)
+val AppColor = Color(0xFF00642B) // was the old bright green #18A73E
 val GreyColor = Color(0xFF687B72)
 val HeadingBlackColor = Color(0xFF102C22)
 val YellowColor = Color(0xFFF5C84C)
@@ -38,6 +38,6 @@ val PromoCardTitleLight = Color(0xFF006C2D)
 val PromoCardTitleDark = Color(0xFF5CD88B)
 val PromoCardSubtitleLight = Color(0xFF5A7264)
 val PromoCardSubtitleDark = Color(0xFFA5B8AD)
-val PromoCardButtonBg = Color(0xFF18A63E)
+val PromoCardButtonBg = Color(0xFF00642B)
 val PromoCardButtonText = Color(0xFFFFFFFF)
 

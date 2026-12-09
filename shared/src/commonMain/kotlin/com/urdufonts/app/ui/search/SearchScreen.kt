@@ -1,5 +1,6 @@
 package com.urdufonts.app.ui.search
 
+import com.urdufonts.app.ui.util.headerWash
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -85,14 +86,14 @@ fun SearchScreen(
     }
 
     Scaffold(
-        containerColor = Color.White,
+        containerColor = Color.Transparent,
+        modifier = Modifier.headerWash(),
         topBar = {
             SimpleTopAppBar(
                 title = "Search",
                 onBackClick = null,
                 onCloseClick = onBackClick,
-                showSubscriptionIcon = false,
-                containerColor = Color.White
+                showSubscriptionIcon = false
             )
         }
     ) { innerPadding ->
@@ -100,7 +101,6 @@ fun SearchScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(Color.White)
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = { focusManager.clearFocus() })
                 }

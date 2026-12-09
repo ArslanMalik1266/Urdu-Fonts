@@ -1,5 +1,6 @@
 package com.urdufonts.app.ui.support
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -19,15 +20,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.urdufonts.app.ui.support.kit.LocalAppSnackbar
 
-/** UrduFonts' green look for the Help & Support screens (the rest of the app styles its screens by hand). */
+/** Same colours as the rest of the app: dark green #00642B, white background (the top bar carries the header wash). */
 private val SupportColors = lightColorScheme(
-    primary = Color(0xFF18A34B),
+    primary = Color(0xFF00642B),
     onPrimary = Color.White,
     primaryContainer = Color(0xFFE9F6EE),
-    onPrimaryContainer = Color(0xFF0F7A36),
+    onPrimaryContainer = Color(0xFF00642B),
     secondaryContainer = Color(0xFFEEF1EE),
     onSecondaryContainer = Color(0xFF4A524C),
-    background = Color(0xFFF6F8F6),
+    background = Color.White,
     onBackground = Color(0xFF1E1E1E),
     surface = Color.White,
     onSurface = Color(0xFF1E1E1E),
@@ -61,7 +62,7 @@ fun SupportTheme(content: @Composable () -> Unit) {
         shapes = SupportShapes,
     ) {
         CompositionLocalProvider(LocalAppSnackbar provides snackbar) {
-            Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().background(Color.White)) { // plain white page, no top wash
                 content()
                 SnackbarHost(
                     hostState = snackbar,

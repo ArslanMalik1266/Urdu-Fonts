@@ -80,7 +80,7 @@ private fun Modifier.settingsCardStyle(): Modifier = this
     .clip(SettingsCardShape)
     .background(Color.White)
     .border(BorderStroke(1.dp, CardBorderColor), SettingsCardShape)
-private val GreenAccent = Color(0xFF18A73E)
+private val GreenAccent = Color(0xFF00642B)
 private val DarkGreenAccent = Color(0xFF00642B)
 private val SoftGreenIconBg = Color(0xFFEAF6EE)
 private val IconTintGreen = Color(0xFF00642B)
@@ -172,6 +172,7 @@ fun SettingsScreen(
                 // ── 1. Login / User Header Card ──────────────────────────────
                 SettingsUserCard(
                     isLoggedIn = drawerUiState.isLoggedIn,
+                    ready = drawerUiState.sessionLoaded,
                     userName = drawerUiState.userName,
                     userSubtitle = drawerUiState.userSubtitle,
                     profileImageUrl = drawerUiState.profileImageUrl,
@@ -320,11 +321,15 @@ private fun SettingsUserCard(
     activePlanType: com.urdufonts.app.domain.models.SubscriptionType?,
     pendingChange: com.urdufonts.app.domain.models.PendingChangeDetails? = null,
     onLoginClick: () -> Unit,
-    onManageSubscription: () -> Unit
+    onManageSubscription: () -> Unit,
+    ready: Boolean = true
 ) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            // Hidden (but still taking its space) until the session is known, so the logged-out
+            // "Login / Signup" state never flashes before "Manage subscription"
+            .graphicsLayer { alpha = if (ready) 1f else 0f }
             .settingsCardStyle()
             .padding(16.dp)
     ) {
@@ -527,16 +532,14 @@ private fun SettingsRow(
         ) {
             Box(
                 modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(SoftGreenIconBg),
+                    .size(24.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
                     painter = painterResource(iconRes),
                     contentDescription = label,
-                    colorFilter = ColorFilter.tint(IconTintGreen),
-                    modifier = Modifier.size(16.dp)
+                    colorFilter = ColorFilter.tint(HeadingBlackColor.copy(alpha = 0.75f)),
+                    modifier = Modifier.size(20.dp)
                 )
             }
 
@@ -598,16 +601,14 @@ private fun SettingsSwitchRow(
         ) {
             Box(
                 modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(SoftGreenIconBg),
+                    .size(24.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
                     painter = painterResource(iconRes),
                     contentDescription = label,
-                    colorFilter = ColorFilter.tint(IconTintGreen),
-                    modifier = Modifier.size(16.dp)
+                    colorFilter = ColorFilter.tint(HeadingBlackColor.copy(alpha = 0.75f)),
+                    modifier = Modifier.size(20.dp)
                 )
             }
 
@@ -662,10 +663,7 @@ private fun MoreAppApiRow(
         ) {
             Box(
                 modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .border(BorderStroke(1.dp, Color(0xFFDEE3DF)), RoundedCornerShape(9.dp))
-                    .background(Color.White),
+                    .size(24.dp),
                 contentAlignment = Alignment.Center
             ) {
                 if (!app.iconUrl.isNullOrBlank()) {
@@ -673,8 +671,10 @@ private fun MoreAppApiRow(
                         painter = rememberAsyncImagePainter(app.iconUrl),
                         contentDescription = app.name,
                         contentScale = ContentScale.Crop,
+                        // Grey like the other Settings icons (the icons come from the API in colour)
+                        colorFilter = androidx.compose.ui.graphics.ColorFilter.colorMatrix(androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(0f) }),
                         modifier = Modifier
-                            .size(26.dp)
+                            .size(22.dp)
                             .clip(RoundedCornerShape(4.dp))
                     )
                 } else {
@@ -682,7 +682,7 @@ private fun MoreAppApiRow(
                         text = "اردو",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        color = DarkGreenAccent
+                        color = HeadingBlackColor.copy(alpha = 0.75f)
                     )
                 }
             }

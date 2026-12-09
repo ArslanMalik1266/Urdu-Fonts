@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -63,10 +65,19 @@ fun SubscriptionOptionCard(
                 offsetY = 2.dp
             )
             .addPressEffect(onClick = onClick)
-            .clip(cardShape)
-            .background(Color.White)
+            .background(Color.White, cardShape)
             .then(
-                if (isSelected) Modifier.border(1.5.dp, DarkGreen, cardShape) else Modifier
+                // Drawn behind the content, so the plan pill on the top edge covers the border line
+                if (isSelected) Modifier.drawBehind {
+                    val w = 1.5.dp.toPx()
+                    drawRoundRect(
+                        color = DarkGreen,
+                        topLeft = androidx.compose.ui.geometry.Offset(w / 2, w / 2),
+                        size = androidx.compose.ui.geometry.Size(size.width - w, size.height - w),
+                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(Dimens.cornerLarge.toPx() - w / 2),
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(w)
+                    )
+                } else Modifier
             )
     ) {
       Column(modifier = Modifier.fillMaxWidth()) {
@@ -191,20 +202,14 @@ private fun BoxScope.OptionTopBadge(
     Box(
         modifier = Modifier
             .align(Alignment.TopEnd)
-            .clip(RoundedCornerShape(topEnd = Dimens.cornerLarge, bottomStart = Dimens.cornerMedium))
+            // Design: a small pill sitting on the card's top border
+            .offset(y = (-10).dp)
+            .padding(end = Dimens.space16)
+            .clip(CircleShape)
             .background(badgeBgColor)
             .padding(horizontal = Dimens.space12, vertical = Dimens.space4)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (!isCurrentPlan && !isPendingTargetPlan) {
-                Icon(
-                    painter = painterResource(Res.drawable.ic_premium),
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(12.dp)
-                )
-                Spacer(modifier = Modifier.width(Dimens.space4))
-            }
             Text(
                 text = badgeText,
                 fontSize = 10.sp,

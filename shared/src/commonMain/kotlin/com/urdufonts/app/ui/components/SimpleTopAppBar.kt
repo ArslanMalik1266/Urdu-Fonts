@@ -79,11 +79,13 @@ fun SimpleTopAppBar(
                     )
                 }
                 if (onCloseClick != null) {
-                    TopBarButton(
-                        iconRes = Res.drawable.ic_close,
-                        onClick = onCloseClick,
-                        contentDescription = "Close"
-                    )
+                    androidx.compose.material3.IconButton(onClick = onCloseClick) {
+                        androidx.compose.material3.Icon(
+                            painter = org.jetbrains.compose.resources.painterResource(Res.drawable.ic_close),
+                            contentDescription = "Close",
+                            tint = HeadingBlackColor
+                        )
+                    }
                 }
             }
         },

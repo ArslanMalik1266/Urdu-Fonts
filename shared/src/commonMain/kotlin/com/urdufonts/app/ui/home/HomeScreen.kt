@@ -87,7 +87,7 @@ fun HomeScreen(
                 detectTapGestures(onTap = { focusManager.clearFocus() })
             }
     ) {
-        HeaderPattern(modifier = Modifier.fillMaxWidth().height(260.dp))
+        HeaderPattern(modifier = Modifier.fillMaxWidth().height(330.dp))
         Scaffold(
             containerColor = Color.Transparent,
             topBar = {
@@ -324,7 +324,7 @@ private fun HeaderPattern(modifier: Modifier = Modifier) {
     androidx.compose.foundation.Canvas(modifier = modifier) {
         val t = size.width * 64f / 390f
         val k = t / 64f
-        val color = androidx.compose.ui.graphics.Color(0xFF00642B).copy(alpha = 0.14f)
+        val color = androidx.compose.ui.graphics.Color(0xFF00642B).copy(alpha = 0.12f)
         val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.7f * k)
         fun poly(vararg xy: Float) = androidx.compose.ui.graphics.Path().apply {
             moveTo(xy[0] * k, xy[1] * k)
@@ -342,14 +342,18 @@ private fun HeaderPattern(modifier: Modifier = Modifier) {
         }
         // The design's header box starts 30px above the screen, so its tiles do too
         val top = -30f * k
-        val height = 276f * k
+        // Reaches down through the chip row and fades out just above "Explore Fonts", like the design
+        // (the app's header also sits under the status bar, so it runs a little further than the design's)
+        val height = size.height - top
         val fade = androidx.compose.ui.graphics.Brush.verticalGradient(
             0f to androidx.compose.ui.graphics.Color.Black,
-            0.45f to androidx.compose.ui.graphics.Color.Black,
+            0.55f to androidx.compose.ui.graphics.Color.Black,
             1f to androidx.compose.ui.graphics.Color.Transparent,
             startY = top, endY = top + height
         )
         drawContext.canvas.saveLayer(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height), androidx.compose.ui.graphics.Paint())
+        // The mint-to-cream wash, faded together with the pattern
+        drawRect(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.urdufonts.app.ui.theme.HeaderWash.copy(alpha = 0.7f), com.urdufonts.app.ui.theme.CreamWash /* full strength: at 70% its yellow washes out to white and the wash reads green */)))
         var y = top
         while (y < size.height) {
             var x = 0f

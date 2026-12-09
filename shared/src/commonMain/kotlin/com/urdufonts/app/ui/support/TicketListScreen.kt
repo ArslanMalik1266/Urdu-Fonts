@@ -67,7 +67,7 @@ fun TicketListScreen(
         topBar = { AppTopBar(title = stringResource(Res.string.support_title), onBack = onBack) },
         // The empty state has its own button, so the floating one would only repeat it
         floatingActionButton = { if (!tickets.isNullOrEmpty()) NewTicketButton(onNewTicket) },
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent, // the page wash (SupportTheme) shows through
     ) { innerPadding ->
         Box(Modifier.fillMaxSize().padding(innerPadding)) {
             when {
